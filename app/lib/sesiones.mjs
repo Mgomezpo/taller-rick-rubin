@@ -66,7 +66,13 @@ export function principios() {
     const m = bloque.match(/^## (\d+) · (.+?) · (.+)$/m);
     if (!m) continue;
     const pregunta = (bloque.match(/\*\*Pregunta de Rick:\*\*\s*(.+)/) || [])[1] || "";
-    out[String(Number(m[1]))] = { en: m[2].trim(), es: m[3].trim(), pregunta: pregunta.trim() };
+    out[String(Number(m[1]))] = { en: m[2].trim(), es: m[3].trim(), pregunta: pregunta.trim(), vecinos: [] };
+  }
+  // El grafo: qué capítulos se tocan entre sí (cerebro/grafo.json, solo números).
+  let grafo = null;
+  try { grafo = JSON.parse(leer(path.join(RAIZ, "cerebro"), "grafo.json") || "null"); } catch { grafo = null; }
+  for (const [a, b] of grafo?.aristas || []) {
+    if (out[a] && out[b]) { out[a].vecinos.push(b); out[b].vecinos.push(a); }
   }
   return out;
 }

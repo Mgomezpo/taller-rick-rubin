@@ -36,7 +36,7 @@ lista.sort((a, b) => (orden.indexOf(a.id) + 1 || 99) - (orden.indexOf(b.id) + 1 
 fs.writeFileSync(path.join(datos, "sesiones.json"), JSON.stringify({ sesiones: lista.map(({ actualizado, ...s }) => s) }));
 // Del índice solo van los títulos de capítulo, no las notas.
 const p = principios();
-fs.writeFileSync(path.join(datos, "principios.json"), JSON.stringify(Object.fromEntries(Object.entries(p).map(([k, v]) => [k, { en: v.en, es: v.es }]))));
+fs.writeFileSync(path.join(datos, "principios.json"), JSON.stringify(Object.fromEntries(Object.entries(p).map(([k, v]) => [k, { en: v.en, es: v.es, vecinos: v.vecinos }]))));
 
 console.log(`Sala estática en ${DEST}`);
 console.log(`Sesiones: ${lista.map((s) => s.id).join(", ")}`);

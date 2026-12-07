@@ -331,60 +331,125 @@ async function animarCortes(lista, ronda, tk) {
   }
 }
 
-// ---------- Rick: el aura ----------
-let actual = null; // el intercambio que está en pantalla { q, a, caps }
+// ---------- Rick: la tapa hecha sala ----------
+// reposo: el anillo respira · pensando: corre · adentro: lo negro, el libro como red · respondio: el anillo se va y queda la respuesta.
+let actual = null; // { q, a, cita, caps }
+let leidosVistos = []; // capítulos ya mostrados por dentro (números como texto)
+let pensandoDesde = 0;
+const sala = () => $("charla");
+const leidosDe = (e) => e?.leidos || e?.capitulos || [];
 function entrarAura({ reposo = false } = {}) {
   document.body.classList.add("modo-charla");
-  $("portada").hidden = true;
-  $("estudio").hidden = true;
-  $("queda").hidden = true;
-  $("controles").hidden = true;
+  for (const id of ["portada", "estudio", "queda", "controles"]) $(id).hidden = true;
   subtitulo();
   marcarPaso("");
-  $("charla").hidden = false;
-  $("charla").classList.toggle("reposo", reposo);
-  $("charla").classList.remove("pensando", "leyendo", "respondio");
+  sala().hidden = false;
+  sala().className = `aura-sala${reposo ? " reposo" : ""}`;
   $("auraPregunta").textContent = "";
-  $("auraRespuesta").innerHTML = "";
-  $("auraCap").textContent = "";
   $("charlaEstado").textContent = "";
+  limpiarRespuesta();
   $("turnos").innerHTML = "";
-  $("capNum").textContent = "";
+  limpiarLectura();
   tapa(["Rick", "te", "escucha."]);
   actual = null;
 }
-// El título apilado de la tapa: una palabra o dos por línea, como en el libro.
+// El título apilado de la tapa: una o dos palabras por línea, como en el libro.
 function tapa(lineas, ultimaSuave = false) {
   $("tapaTitulo").innerHTML = lineas.filter(Boolean).map((l, i, a) => `<span${ultimaSuave && i === a.length - 1 ? ' class="es"' : ""}>${esc(l)}</span>`).join("");
 }
-const nombreCap = (c) => { const p = capitulo(c); return `Cap. ${p.n} · ${p.en}${p.es ? ` · ${p.es}` : ""}`; };
-function abrirCapitulo(caps) {
-  const c = (caps || [])[0];
-  if (!c) return;
-  const p = capitulo(c);
-  const n = caps.length > 1 ? caps.map((x) => capitulo(x).n).join("·") : p.n;
-  if ($("capNum").textContent === n) return;
-  $("capNum").textContent = n;
-  $("capNum").style.fontSize = caps.length > 1 ? "calc(var(--ancho) * .11)" : "";
-  if (caps.length > 1) tapa(caps.map((x) => capitulo(x).en));
-  else tapa([`Cap. ${p.n}`, p.en, p.es], true);
+const nombreCap = (c) => { const p = capitulo(c); return `Cap. ${p.n} · ${p.en}`; };
+function limpiarRespuesta() {
+  $("auraRespuesta").innerHTML = "";
+  $("auraCita").hidden = true;
+  $("auraCita").innerHTML = "";
+  $("auraCap").textContent = "";
 }
-function estadoAura(e) {
-  const sala = $("charla");
-  const fase = e?.fase || "eligiendo";
-  sala.classList.toggle("pensando", fase === "eligiendo");
-  sala.classList.toggle("leyendo", fase === "leyendo");
-  if (fase !== "listo") sala.classList.remove("respondio");
-  if (fase === "eligiendo") { $("charlaEstado").textContent = "Rick busca el capítulo"; $("capNum").textContent = ""; tapa(["Busca", "el", "capítulo."]); }
-  if (fase === "leyendo" && e.capitulos?.length) {
-    abrirCapitulo(e.capitulos);
-    $("charlaEstado").textContent = `Leyendo · ${e.capitulos.map(nombreCap).join(" y ")}`;
+
+// El libro como red: los 78 capítulos en un anillo, unidos por lo que comparten.
+const CAPS = Array.from({ length: 78 }, (_, i) => i + 3);
+const posCap = (n, r = 410) => { const a = -Math.PI / 2 + ((n - 3) / 78) * Math.PI * 2; return [500 + r * Math.cos(a), 500 + r * Math.sin(a)]; };
+let grafoListo = false;
+function dibujarGrafo() {
+  if (grafoListo) return;
+  grafoListo = true;
+  const f = (x) => x.toFixed(1);
+  let aristas = "", nodos = "";
+  const hechas = new Set();
+  for (const n of CAPS) {
+    for (const v of PRINCIPIOS[n]?.vecinos || []) {
+      const k = `${Math.min(n, v)}-${Math.max(n, v)}`;
+      if (hechas.has(k)) continue;
+      hechas.add(k);
+      const [x1, y1] = posCap(n), [x2, y2] = posCap(v);
+      const cx = 500 + ((x1 + x2) / 2 - 500) * 0.35, cy = 500 + ((y1 + y2) / 2 - 500) * 0.35;
+      aristas += `<path class="arista" data-a="${n}" data-b="${v}" d="M${f(x1)} ${f(y1)} Q${f(cx)} ${f(cy)} ${f(x2)} ${f(y2)}"/>`;
+    }
+    const [x, y] = posCap(n), [lx, ly] = posCap(n, 452);
+    nodos += `<g class="nodo" data-n="${n}"><circle cx="${f(x)}" cy="${f(y)}"/><text x="${f(lx)}" y="${f(ly)}">${n}</text></g>`;
   }
+  $("grafo").innerHTML = `<g>${aristas}</g><path class="camino" id="camino" d=""/><g>${nodos}</g>`;
+}
+function limpiarLectura() {
+  leidosVistos = [];
+  $("leidosLista").innerHTML = "";
+  $("lecturaNum").textContent = "";
+  $("lecturaEn").textContent = "";
+  $("lecturaEs").textContent = "";
+  if (!grafoListo) return;
+  $("grafo").querySelectorAll(".encendido, .visto").forEach((x) => x.classList.remove("encendido", "visto"));
+  $("camino").setAttribute("d", "");
+}
+// Lo negro nace del punto: se mide dónde está el punto dentro de la sala.
+function centroPunto() {
+  const r = document.querySelector("#aura .rick-punto").getBoundingClientRect();
+  const s = sala().getBoundingClientRect();
+  if (!r.width) return;
+  sala().style.setProperty("--px", `${r.left + r.width / 2 - s.left}px`);
+  sala().style.setProperty("--py", `${r.top + r.height / 2 - s.top}px`);
+}
+async function entrarAlLibro(tk) {
+  if (sala().classList.contains("adentro")) return;
+  const falta = 2200 - (Date.now() - pensandoDesde); // que se le vea correr un rato
+  if (falta > 0) await pausa(falta, tk);
+  dibujarGrafo();
+  centroPunto();
+  sala().classList.add("adentro");
+  await pausa(1150, tk);
+}
+async function leerCapitulo(c, tk) {
+  const p = capitulo(c);
+  if (!p.n || leidosVistos.includes(p.n)) return;
+  leidosVistos.push(p.n);
+  $("lecturaNum").textContent = p.n;
+  $("lecturaEn").textContent = p.en;
+  $("lecturaEs").textContent = p.es;
+  const cap = $("lecturaCap");
+  cap.classList.remove("nuevo"); void cap.offsetWidth; cap.classList.add("nuevo");
+  const g = $("grafo");
+  g.querySelectorAll(".nodo.encendido").forEach((x) => { x.classList.remove("encendido"); x.classList.add("visto"); });
+  g.querySelector(`.nodo[data-n="${p.n}"]`)?.classList.add("encendido");
+  g.querySelectorAll(".arista.encendido").forEach((x) => x.classList.remove("encendido"));
+  g.querySelectorAll(`.arista[data-a="${p.n}"], .arista[data-b="${p.n}"]`).forEach((x) => x.classList.add("encendido"));
+  $("camino").setAttribute("d", leidosVistos.map((n, i) => { const [x, y] = posCap(Number(n)); return `${i ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(1)}`; }).join(" "));
+  const li = document.createElement("li");
+  li.textContent = `${p.n} · ${p.en}`;
+  $("leidosLista").appendChild(li);
+  $("charlaEstado").textContent = `Leyendo · ${nombreCap(c)}`;
+  await pausa(1700, tk);
+}
+// ¿Hay algo del estado que todavía no se mostró?
+function pendiente(e) {
+  if (e?.fase !== "leyendo") return false;
+  return leidosDe(e).some((c) => !leidosVistos.includes(capitulo(c).n));
+}
+async function mostrarEstado(e, tk) {
+  await entrarAlLibro(tk);
+  for (const c of leidosDe(e)) await leerCapitulo(c, tk);
 }
 function guardarEnHistoria() {
   if (!actual || !actual.a) return;
   const li = document.createElement("li");
-  li.innerHTML = `<p class="q">${esc(actual.q)}</p><p class="a">${esc(actual.a)}</p>${actual.caps ? `<p class="a" style="opacity:.7;font-size:.8rem">${esc(actual.caps)}</p>` : ""}`;
+  li.innerHTML = `<p class="q">${esc(actual.q)}</p><p class="a">${esc(actual.a)}</p>${actual.cita ? `<p class="c">${esc(actual.cita)}</p>` : ""}${actual.caps ? `<p class="k">${esc(actual.caps)}</p>` : ""}`;
   $("turnos").prepend(li);
 }
 async function reproducirCharla(tk, vivo) {
@@ -399,8 +464,9 @@ async function reproducirCharla(tk, vivo) {
         if (t.quien === "rick") await turnoRick(t, tk); else await turnoTu(t, tk, i === turnos.length);
         continue;
       }
-      if (turnos.at(-1)?.quien === "tu") estadoAura(S.charla?.estado);
-      const firma = JSON.stringify(S.charla?.estado || {});
+      const e = S.charla?.estado;
+      if (turnos.at(-1)?.quien === "tu" && pendiente(e)) { await mostrarEstado(e, tk); continue; }
+      const firma = JSON.stringify(e || {});
       await hasta(() => (S.charla?.turnos?.length || 0) > i || JSON.stringify(S.charla?.estado || {}) !== firma, tk);
     }
   } catch (e) {
@@ -409,27 +475,39 @@ async function reproducirCharla(tk, vivo) {
 }
 async function turnoTu(t, tk, esElUltimo) {
   guardarEnHistoria();
-  actual = { q: t.texto || "", a: "", caps: "" };
-  $("auraRespuesta").innerHTML = "";
-  $("auraCap").textContent = "";
+  actual = { q: t.texto || "", a: "", cita: "", caps: "" };
+  sala().classList.remove("reposo", "respondio", "adentro");
+  limpiarLectura();
+  limpiarRespuesta();
   $("auraPregunta").textContent = t.texto || "";
-  $("charla").classList.remove("leyendo", "respondio");
-  $("charla").classList.add("pensando");
-  $("charlaEstado").textContent = "Rick busca el capítulo";
-  $("capNum").textContent = "";
-  tapa(["Busca", "el", "capítulo."]);
+  $("lecturaPregunta").textContent = t.texto || "";
+  sala().classList.add("pensando");
+  pensandoDesde = Date.now();
+  $("charlaEstado").textContent = "Rick busca en el libro";
+  tapa(["Busca", "en el", "libro."]);
   if (!INCRUSTADA) window.scrollTo({ top: 0, behavior: QUIETO ? "auto" : "smooth" });
-  if (!esElUltimo) await pausa(1100, tk);
+  if (!esElUltimo) await pausa(300, tk);
 }
 // Quita la línea final «Cap. 37 · Completion» si Rick la dejó dentro de la respuesta: la sala la pone aparte.
 const sinFirma = (txt) => String(txt || "").replace(/\n+\s*Cap\.\s*\d+[^\n]*\s*$/i, "").trim();
 async function turnoRick(t, tk) {
-  const yaLeia = $("charla").classList.contains("leyendo");
-  estadoAura({ fase: "leyendo", capitulos: t.capitulos });
-  await pausa(yaLeia ? 500 : 2400, tk);
-  $("charla").classList.remove("pensando", "leyendo");
-  $("charla").classList.add("respondio");
+  // 1. Por dentro: termina de leer lo que falte.
+  await entrarAlLibro(tk);
+  for (const c of t.leidos?.length ? t.leidos : t.capitulos || []) await leerCapitulo(c, tk);
+  await pausa(600, tk);
+  // 2. Lo negro vuelve al punto.
+  centroPunto();
+  sala().classList.remove("adentro");
+  await pausa(1100, tk);
+  // 3. El anillo se comprime en el centro y desaparece.
+  sala().classList.remove("pensando");
+  sala().classList.add("respondio");
   $("charlaEstado").textContent = "";
+  const usados = t.capitulos?.length ? t.capitulos : (t.leidos || []).slice(0, 1);
+  const p0 = capitulo(usados[0] || {});
+  if (p0.n) tapa([`Cap. ${p0.n}`, p0.en, p0.es], true);
+  await pausa(1300, tk);
+  // 4. La respuesta, en tinta, línea por línea.
   const lineas = sinFirma(t.respuesta).split(/\n\s*\n|\n/).map((x) => x.trim()).filter(Boolean);
   for (const l of lineas) {
     const p = document.createElement("p");
@@ -437,9 +515,16 @@ async function turnoRick(t, tk) {
     $("auraRespuesta").appendChild(p);
     await pausa(Math.min(2200, 500 + l.length * 22), tk);
   }
-  const caps = (t.capitulos || []).map(nombreCap).join(" y ");
+  const cita = String(t.cita?.texto || "").trim();
+  if (cita) {
+    const n = capitulo({ capitulo: t.cita.capitulo || usados[0]?.capitulo }).n;
+    $("auraCita").innerHTML = `<blockquote>${esc(cita)}</blockquote><figcaption>Rick Rubin · The Creative Act${n ? ` · Cap. ${esc(n)}` : ""}</figcaption>`;
+    $("auraCita").hidden = false;
+    await pausa(1400, tk);
+  }
+  const caps = usados.map(nombreCap).join(" · ");
   $("auraCap").textContent = caps;
-  if (actual) { actual.a = lineas.join("\n"); actual.caps = caps; }
+  if (actual) Object.assign(actual, { a: lineas.join("\n"), cita, caps });
 }
 
 // ---------- lo que queda ----------
@@ -728,7 +813,8 @@ function escucharVivo() {
     }
     const nueva = await json(url.sesion(ev.id)).catch(() => null);
     if (!nueva || nueva.etapa === "queda" || (nueva.charla && !(nueva.charla.turnos || []).length)) return;
-    if (!S || ver.terminado) reproducir(ev.id, { vivo: true });
+    // Una charla nueva en vivo manda: reemplaza lo que se esté mirando, salvo una poda en curso.
+    if (!S || ver.terminado || S.charla) reproducir(ev.id, { vivo: true });
     else aviso(`Nueva sesión en vivo: ${nueva.taller.titulo || ev.id}`);
   };
 }
