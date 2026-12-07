@@ -22,35 +22,26 @@ cd taller-rick-rubin
 
 O abre Claude Code en cualquier carpeta y dile: «Clona github.com/Mgomezpo/taller-rick-rubin y arranca la sala del taller.»
 
-`/taller` aparece cuando abres Claude Code dentro de la carpeta `taller-rick-rubin`.
+`/rick` y `/taller` aparecen cuando abres Claude Code dentro de la carpeta `taller-rick-rubin`.
 
-## Empezar (3 pasos)
+## Empezar (2 pasos)
 
-1. Abre una terminal en la carpeta del taller y prende la sala:
-
-   ```
-   npm start
-   ```
-
-   Abre http://localhost:4740 en tu navegador. Déjala abierta.
-
-2. En otra terminal, en esta misma carpeta, abre Claude Code:
-
-   ```
-   claude
-   ```
-
-3. Escríbele a Rick:
+1. Abre Claude Code en la carpeta del taller (en la app de escritorio, elige la carpeta; en una terminal, escribe `claude` dentro de ella).
+2. Escríbele a Rick:
 
    ```
    /rick Grabo un video, lo edito tres veces y nunca siento que está listo.
    ```
 
-   O pásale un texto para podar:
+   La primera vez, Rick abre la sala en tu navegador (http://localhost:4740). Ahí ves qué capítulo lee y después su respuesta, que también te llega en el chat. Sigue escribiéndole y la charla continúa.
 
-   ```
-   /taller Este es el hook de mi próximo reel: ...
-   ```
+¿Quieres abrir la sala sin hablarle todavía? `npm run sala`.
+
+Para podar un texto tuyo:
+
+```
+/taller Este es el hook de mi próximo reel: ...
+```
 
 ## Podar un texto con /taller
 

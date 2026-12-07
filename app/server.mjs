@@ -5,6 +5,7 @@ import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { spawn } from "node:child_process";
 import { leerSesion, listarSesiones, principios, firma, SESIONES } from "./lib/sesiones.mjs";
 
 const AQUI = path.dirname(fileURLToPath(import.meta.url));
@@ -61,8 +62,22 @@ const server = http.createServer((req, res) => {
   }
 });
 
+// --abrir: abre el navegador en la sala. Si la sala ya estaba abierta, solo abre el navegador y termina.
+const ENLACE = `http://localhost:${PORT}`;
+function abrirNavegador() {
+  if (!process.argv.includes("--abrir")) return;
+  const [cmd, args] = process.platform === "win32" ? ["cmd", ["/c", "start", "", ENLACE]] : process.platform === "darwin" ? ["open", [ENLACE]] : ["xdg-open", [ENLACE]];
+  try { spawn(cmd, args, { stdio: "ignore", detached: true }).unref(); } catch { /* sin navegador: queda el enlace */ }
+}
+server.on("error", (e) => {
+  if (e.code !== "EADDRINUSE") throw e;
+  console.log(`La sala ya está abierta en ${ENLACE}`);
+  abrirNavegador();
+  process.exit(0);
+});
 server.listen(PORT, "127.0.0.1", () => {
-  console.log(`Taller de Rick Rubin en http://localhost:${PORT}`);
+  console.log(`Taller de Rick Rubin en ${ENLACE}`);
   console.log(`Sesiones: ${SESIONES}`);
-  console.log("La sala solo mira. Para trabajar una pieza, abre Claude Code en esta carpeta y escribe /taller.");
+  console.log("La sala solo mira. Abre Claude Code en esta carpeta y escribe /rick (o /taller para podar una pieza).");
+  abrirNavegador();
 });

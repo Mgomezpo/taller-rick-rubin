@@ -343,33 +343,39 @@ function entrarAura({ reposo = false } = {}) {
   marcarPaso("");
   $("charla").hidden = false;
   $("charla").classList.toggle("reposo", reposo);
-  $("charla").classList.remove("pensando", "leyendo");
+  $("charla").classList.remove("pensando", "leyendo", "respondio");
   $("auraPregunta").textContent = "";
   $("auraRespuesta").innerHTML = "";
   $("auraCap").textContent = "";
-  $("charlaEstado").textContent = reposo ? "Rick está en silencio" : "";
+  $("charlaEstado").textContent = "";
   $("turnos").innerHTML = "";
   $("capNum").textContent = "";
-  $("capTit").textContent = "";
+  tapa(["Rick", "te", "escucha."]);
   actual = null;
+}
+// El título apilado de la tapa: una palabra o dos por línea, como en el libro.
+function tapa(lineas, ultimaSuave = false) {
+  $("tapaTitulo").innerHTML = lineas.filter(Boolean).map((l, i, a) => `<span${ultimaSuave && i === a.length - 1 ? ' class="es"' : ""}>${esc(l)}</span>`).join("");
 }
 const nombreCap = (c) => { const p = capitulo(c); return `Cap. ${p.n} · ${p.en}${p.es ? ` · ${p.es}` : ""}`; };
 function abrirCapitulo(caps) {
   const c = (caps || [])[0];
   if (!c) return;
   const p = capitulo(c);
-  if ($("capNum").textContent === p.n && caps.length < 2) return;
-  $("capNum").textContent = caps.length > 1 ? caps.map((x) => capitulo(x).n).join(" · ") : p.n;
-  $("capTit").textContent = caps.length > 1 ? caps.map((x) => capitulo(x).en).join(" · ") : p.en;
-  const libro = $("libro");
-  libro.classList.remove("hojea"); void libro.offsetWidth; libro.classList.add("hojea");
+  const n = caps.length > 1 ? caps.map((x) => capitulo(x).n).join("·") : p.n;
+  if ($("capNum").textContent === n) return;
+  $("capNum").textContent = n;
+  $("capNum").style.fontSize = caps.length > 1 ? "calc(var(--ancho) * .11)" : "";
+  if (caps.length > 1) tapa(caps.map((x) => capitulo(x).en));
+  else tapa([`Cap. ${p.n}`, p.en, p.es], true);
 }
 function estadoAura(e) {
   const sala = $("charla");
   const fase = e?.fase || "eligiendo";
   sala.classList.toggle("pensando", fase === "eligiendo");
   sala.classList.toggle("leyendo", fase === "leyendo");
-  if (fase === "eligiendo") $("charlaEstado").textContent = "Rick busca el capítulo";
+  if (fase !== "listo") sala.classList.remove("respondio");
+  if (fase === "eligiendo") { $("charlaEstado").textContent = "Rick busca el capítulo"; $("capNum").textContent = ""; tapa(["Busca", "el", "capítulo."]); }
   if (fase === "leyendo" && e.capitulos?.length) {
     abrirCapitulo(e.capitulos);
     $("charlaEstado").textContent = `Leyendo · ${e.capitulos.map(nombreCap).join(" y ")}`;
@@ -407,9 +413,11 @@ async function turnoTu(t, tk, esElUltimo) {
   $("auraRespuesta").innerHTML = "";
   $("auraCap").textContent = "";
   $("auraPregunta").textContent = t.texto || "";
-  $("charla").classList.remove("leyendo");
+  $("charla").classList.remove("leyendo", "respondio");
   $("charla").classList.add("pensando");
   $("charlaEstado").textContent = "Rick busca el capítulo";
+  $("capNum").textContent = "";
+  tapa(["Busca", "el", "capítulo."]);
   if (!INCRUSTADA) window.scrollTo({ top: 0, behavior: QUIETO ? "auto" : "smooth" });
   if (!esElUltimo) await pausa(1100, tk);
 }
@@ -420,6 +428,7 @@ async function turnoRick(t, tk) {
   estadoAura({ fase: "leyendo", capitulos: t.capitulos });
   await pausa(yaLeia ? 500 : 2400, tk);
   $("charla").classList.remove("pensando", "leyendo");
+  $("charla").classList.add("respondio");
   $("charlaEstado").textContent = "";
   const lineas = sinFirma(t.respuesta).split(/\n\s*\n|\n/).map((x) => x.trim()).filter(Boolean);
   for (const l of lineas) {
@@ -678,9 +687,37 @@ document.querySelectorAll(".velocidad button").forEach((b) => b.addEventListener
   document.querySelectorAll(".velocidad button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
 }));
 
+// ---------- el inicio: copiar el comando y los ejemplos ----------
+const BLOQUEOS = [
+  "Edito el mismo video una y otra vez y nunca siento que está listo",
+  "Tengo muchas ideas y no termino ninguna",
+  "Veo lo que publican otros y siento que lo mío no vale",
+  "Perdí las ganas de crear",
+];
+async function copiar(texto) {
+  try { await navigator.clipboard.writeText(texto); aviso("Copiado. Pégalo en Claude Code."); }
+  catch { aviso(`Escribe en Claude Code: ${texto}`); }
+}
+$("copiarCmd").addEventListener("click", () => copiar("/rick "));
+$("ejemplos").addEventListener("click", (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  if (b.dataset.id) return reproducir(b.dataset.id);
+  copiar(`/rick ${b.dataset.texto}`);
+});
+$("verGrabada").addEventListener("click", () => { if ($("verGrabada").dataset.id) reproducir($("verGrabada").dataset.id); });
+function conexion(viva) {
+  const el = $("conexion");
+  el.hidden = false;
+  el.classList.toggle("caida", !viva);
+  el.textContent = viva ? "Sala conectada. Lo que le escribas a Rick aparece aquí." : "La sala perdió la conexión. Vuelve a abrirla con /rick o npm start.";
+}
+
 function escucharVivo() {
   if (ESTATICA || !window.EventSource) return;
   const es = new EventSource("/api/vivo");
+  es.onopen = () => conexion(true);
+  es.onerror = () => conexion(false);
   es.onmessage = async (m) => {
     const ev = JSON.parse(m.data);
     if (ev.tipo !== "cambio") return;
@@ -701,10 +738,8 @@ function escucharVivo() {
   PRINCIPIOS = await json(url.principios()).catch(() => ({}));
   if (ESTATICA) {
     const lista = await listar();
-    document.querySelector("#auraReposo > p").textContent = "Mira charlas y podas grabadas:";
-    document.querySelector("#auraReposo > code").hidden = true;
-    $("ejemplos").innerHTML = lista.map((s) => `<button class="boton boton-suave" type="button" data-id="${esc(s.id)}">${esc(s.titulo)}</button>`).join("");
-    $("ejemplos").addEventListener("click", (e) => { const b = e.target.closest("[data-id]"); if (b) reproducir(b.dataset.id); });
+    $("ejemplosRotulo").textContent = "Mira cómo responde. Charlas grabadas:";
+    $("ejemplos").innerHTML = lista.map((s) => `<button type="button" data-id="${esc(s.id)}">${esc(s.titulo)}</button>`).join("");
     $("ejemploBtn").hidden = true;
     const pedida = new URLSearchParams(location.search).get("s");
     if (pedida && lista.some((s) => s.id === pedida)) return reproducir(pedida);
@@ -717,6 +752,9 @@ function escucharVivo() {
   });
   const pedida = decodeURIComponent((location.hash.match(/s=([^&]+)/) || [])[1] || "");
   const lista = await listar();
+  $("ejemplos").innerHTML = BLOQUEOS.map((t) => `<button type="button" data-texto="${esc(t)}">${esc(t)}</button>`).join("");
+  const grabada = lista.find((s) => s.modo === "charla" && s.ejemplo) || lista.find((s) => s.modo === "charla");
+  if (grabada) { $("verGrabada").dataset.id = grabada.id; $("verGrabada").hidden = false; }
   if (pedida && lista.some((s) => s.id === pedida)) return reproducir(pedida);
   const vivo = lista.find((s) => s.etapa !== "queda" && Date.now() - s.actualizado < (s.modo === "charla" ? 10 : 45) * 60 * 1000);
   if (vivo) return reproducir(vivo.id, { vivo: true });

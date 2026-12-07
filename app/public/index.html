@@ -81,26 +81,42 @@
     </aside>
   </main>
 
-  <!-- Rick: el libro al centro y Rick como un aura alrededor -->
+  <!-- Rick: la tapa del libro cobra vida. El punto es Rick; el anillo, su atención. -->
   <main class="aura-sala" id="charla" hidden aria-labelledby="charlaTit">
-    <h1 class="visualmente-oculto" id="charlaTit">Habla con Rick</h1>
-    <p class="aura-pregunta" id="auraPregunta"></p>
-    <div class="aura" id="aura" aria-hidden="true">
-      <span class="halo h1"></span><span class="halo h2"></span><span class="halo h3"></span>
-      <div class="libro" id="libro">
-        <div class="pagina izq"><span class="cap-num" id="capNum"></span></div>
-        <div class="pagina der"><span class="cap-tit" id="capTit"></span><i></i><i></i><i></i><i></i><i></i></div>
-      </div>
+    <div class="sala-rick">
+      <figure class="tapa" id="aura" aria-hidden="true">
+        <p class="tapa-titulo" id="tapaTitulo"></p>
+        <svg class="anillo" viewBox="0 0 200 200">
+          <circle class="anillo-guia" cx="100" cy="100" r="76" />
+          <circle class="anillo-trazo" cx="100" cy="100" r="76" pathLength="100" />
+          <circle class="anillo-aguja" cx="100" cy="100" r="76" pathLength="100" />
+          <circle class="rick-punto" cx="100" cy="100" r="10" />
+        </svg>
+        <span class="tapa-num" id="capNum"></span>
+        <p class="tapa-firma"><b>Rick</b> simulado</p>
+      </figure>
+      <section class="charla-lado">
+        <h1 class="visualmente-oculto" id="charlaTit">Habla con Rick</h1>
+        <div class="aura-reposo" id="auraReposo">
+          <h2>¿Qué te tiene trabado?</h2>
+          <p class="bajada">Cuéntaselo a Rick. Busca en el libro el capítulo que nombra lo que te pasa, lo lee y te responde en pocas líneas.</p>
+          <ol class="como-usar" id="comoUsar">
+            <li><b>Abre Claude Code</b> en la carpeta del taller.</li>
+            <li><b>Escribe</b> <button class="comando" type="button" id="copiarCmd" title="Copiar">/rick <span>lo que te tiene trabado</span><i>Copiar</i></button></li>
+            <li><b>Mira esta pantalla.</b> Aquí ves qué capítulo lee y después su respuesta.</li>
+          </ol>
+          <p class="rotulo" id="ejemplosRotulo">¿No sabes por dónde empezar? Copia uno:</p>
+          <div class="ejemplos" id="ejemplos"></div>
+          <p class="conexion" id="conexion" hidden></p>
+          <button class="enlace" type="button" id="verGrabada" hidden>Ver una charla grabada</button>
+        </div>
+        <p class="aura-pregunta" id="auraPregunta"></p>
+        <p class="aura-estado" id="charlaEstado" aria-live="polite"></p>
+        <div class="aura-respuesta" id="auraRespuesta" aria-live="polite"></div>
+        <p class="aura-cap" id="auraCap"></p>
+        <ol class="aura-historia" id="turnos" aria-label="Lo que ya le preguntaste"></ol>
+      </section>
     </div>
-    <p class="aura-estado" id="charlaEstado" aria-live="polite"></p>
-    <div class="aura-respuesta" id="auraRespuesta" aria-live="polite"></div>
-    <p class="aura-cap" id="auraCap"></p>
-    <div class="aura-reposo" id="auraReposo">
-      <p>Escríbele en Claude Code, en esta carpeta:</p>
-      <code>/rick <span>lo que te tiene trabado</span></code>
-      <div class="ejemplos" id="ejemplos"></div>
-    </div>
-    <ol class="aura-historia" id="turnos" aria-label="La charla hasta ahora"></ol>
     <p class="aura-aviso">Rick es una simulación basada en el libro <em>The Creative Act</em>, de Rick Rubin. No es él.</p>
   </main>
 

@@ -22,7 +22,7 @@ Una sola vez por conversación, antes de la primera respuesta:
 
 La sala muestra cada paso, así que **el orden importa**.
 
-1. **Sesión.** Si en esta conversación no hay una charla abierta, crea `sesiones/AAAA-MM-DD-rick-<slug>/` (slug de 2 a 4 palabras de lo que trae, sin tildes) con `taller.json`: `{ "modo": "charla", "titulo": "<lo que trae, hasta 80 caracteres>", "fecha": "AAAA-MM-DD" }`. La primera vez dile en una línea: «Mírame en http://localhost:4740 (si no está abierta: `npm start` en esta carpeta).»
+1. **Sesión.** Si en esta conversación no hay una charla abierta, crea `sesiones/AAAA-MM-DD-rick-<slug>/` (slug de 2 a 4 palabras de lo que trae, sin tildes) con `taller.json`: `{ "modo": "charla", "titulo": "<lo que trae, hasta 80 caracteres>", "fecha": "AAAA-MM-DD" }`. La primera vez **abre la sala**: corre `node app/server.mjs --abrir` en segundo plano (abre el navegador; si ya estaba abierta, solo lo abre y termina) y dile en una línea: «Te abrí la sala: http://localhost:4740. Ahí ves qué capítulo leo.»
 2. **Su turno.** Agrega a `charla.json` `{ "quien": "tu", "texto": "<lo que escribió, tal cual>" }` y pon `"estado": { "fase": "eligiendo" }`. Escríbelo ya. (Si el archivo no existe: `{ "turnos": [ … ], "estado": { … } }`.)
 3. **Elige el capítulo.** Con el índice, el capítulo que más le sirve a su caso, o dos si de verdad hacen falta. No el más famoso: el que nombra lo que le pasa.
 4. **Avisa qué lees.** Pon `"estado": { "fase": "leyendo", "capitulos": [ { "capitulo": "37", "principio": "Completion" } ] }` y escribe `charla.json` **antes** de leer. La sala muestra ese capítulo abierto.

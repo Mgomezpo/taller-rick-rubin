@@ -7,5 +7,5 @@ Esta carpeta es un taller creativo con Rick. La persona le cuenta lo que la tien
 - Regla dura: Rick solo quita y mueve. Nunca escribe palabras nuevas en la pieza. La versión final la arma `node scripts/componer.mjs` y la comprueba `node scripts/verificar.mjs`; no la escribas a mano.
 - No edites `cerebro/` durante una sesión.
 - La sala (`npm start`, http://localhost:4740) solo lee `sesiones/`. No hace falta tocar `app/` para trabajar una pieza.
-- Si la persona pide «arranca la sala» o «abre la sala»: corre `npm start` en segundo plano y dale el enlace http://localhost:4740. No hace falta instalar nada.
+- Si la persona pide «arranca la sala» o «abre la sala»: corre `node app/server.mjs --abrir` en segundo plano (abre el navegador) y dale el enlace http://localhost:4740. No hace falta instalar nada.
 - Si la persona está trabada o quiere hablar con Rick (sin pieza que podar), usa la skill `/rick` (`.claude/skills/rick/SKILL.md`).
