@@ -347,6 +347,7 @@ function entrarAura({ reposo = false } = {}) {
   sala().className = `aura-sala${reposo ? " reposo" : ""}`;
   $("comoBtn").classList.toggle("destacado", reposo);
   $("auraPregunta").textContent = "";
+  $("escenaPregunta").textContent = "";
   $("charlaEstado").textContent = "";
   limpiarRespuesta();
   $("turnos").innerHTML = "";
@@ -405,12 +406,12 @@ function centroPunto() {
 }
 async function entrarAlLibro(tk) {
   if (sala().classList.contains("adentro")) return;
-  const falta = 2200 - (Date.now() - pensandoDesde); // que se le vea correr un rato
+  const falta = 3200 - (Date.now() - pensandoDesde); // que se le vea correr un rato
   if (falta > 0) await pausa(falta, tk);
   dibujarGrafo();
   centroPunto();
   sala().classList.add("adentro");
-  await pausa(1150, tk);
+  await pausa(1500, tk);
 }
 async function leerCapitulo(c, tk) {
   const p = capitulo(c);
@@ -431,7 +432,7 @@ async function leerCapitulo(c, tk) {
   li.textContent = `${p.n} · ${p.en}`;
   $("leidosLista").appendChild(li);
   $("charlaEstado").textContent = `Leyendo · ${nombreCap(c)}`;
-  await pausa(1700, tk);
+  await pausa(2400, tk);
 }
 // ¿Hay algo del estado que todavía no se mostró?
 function pendiente(e) {
@@ -446,7 +447,7 @@ function guardarEnHistoria() {
   if (!actual || !actual.a) return;
   const li = document.createElement("li");
   li.innerHTML = `<p class="q">${esc(actual.q)}</p><p class="a">${esc(actual.a)}</p>${actual.cita ? `<p class="c">${esc(actual.cita)}</p>` : ""}${actual.caps ? `<p class="k">${esc(actual.caps)}</p>` : ""}`;
-  $("turnos").prepend(li);
+  $("turnos").appendChild(li);
 }
 async function reproducirCharla(tk, vivo) {
   entrarAura();
@@ -477,6 +478,7 @@ async function turnoTu(t, tk, esElUltimo) {
   limpiarLectura();
   limpiarRespuesta();
   $("auraPregunta").textContent = t.texto || "";
+  $("escenaPregunta").textContent = t.texto || "";
   $("lecturaPregunta").textContent = t.texto || "";
   sala().classList.add("pensando");
   pensandoDesde = Date.now();
@@ -490,35 +492,39 @@ async function turnoRick(t, tk) {
   // 1. Por dentro: termina de leer lo que falte.
   await entrarAlLibro(tk);
   for (const c of t.leidos?.length ? t.leidos : t.capitulos || []) await leerCapitulo(c, tk);
-  await pausa(600, tk);
+  await pausa(900, tk);
   // 2. Lo negro vuelve al punto.
   centroPunto();
   sala().classList.remove("adentro");
-  await pausa(1100, tk);
+  await pausa(1500, tk);
   // 3. El anillo se comprime en el centro y desaparece.
   sala().classList.remove("pensando");
   sala().classList.add("respondio");
   $("charlaEstado").textContent = "";
   const usados = t.capitulos?.length ? t.capitulos : (t.leidos || []).slice(0, 1);
   const p0 = capitulo(usados[0] || {});
-  await pausa(1300, tk);
+  await pausa(1700, tk);
+  if (!INCRUSTADA) window.scrollTo({ top: 0, behavior: QUIETO ? "auto" : "smooth" });
+  if ($("turnos").children.length) mostrar($("auraPregunta"), "start");
   // 4. La respuesta, en tinta, línea por línea.
   const lineas = sinFirma(t.respuesta).split(/\n\s*\n|\n/).map((x) => x.trim()).filter(Boolean);
   for (const l of lineas) {
     const p = document.createElement("p");
     p.textContent = l;
     $("auraRespuesta").appendChild(p);
-    await pausa(Math.min(1500, 350 + l.length * 12), tk);
+    mostrar(p, "nearest");
+    await pausa(Math.min(2600, 800 + l.length * 18), tk);
   }
   const cita = String(t.cita?.texto || "").trim();
   if (cita) {
-    const n = capitulo({ capitulo: t.cita.capitulo || usados[0]?.capitulo }).n;
-    $("auraCita").innerHTML = `<blockquote>${esc(cita)}</blockquote><figcaption>Rick Rubin · The Creative Act${n ? ` · Cap. ${esc(n)}` : ""}</figcaption>`;
+    $("auraCita").innerHTML = `<blockquote>${esc(cita)}</blockquote>`;
     $("auraCita").hidden = false;
-    await pausa(1400, tk);
+    mostrar($("auraCita"), "nearest");
+    await pausa(1800, tk);
   }
   const caps = usados.map(nombreCap).join(" · ");
   $("auraCap").textContent = caps;
+  mostrar($("auraCap"), "nearest");
   if (actual) Object.assign(actual, { a: lineas.join("\n"), cita, caps });
 }
 

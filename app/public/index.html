@@ -83,6 +83,7 @@
 
   <!-- Rick: la tapa del libro hecha sala. El punto es Rick; el anillo, su atención; lo negro, el libro por dentro. -->
   <main class="aura-sala" id="charla" hidden aria-labelledby="charlaTit">
+    <h1 class="visualmente-oculto" id="charlaTit">Habla con Rick</h1>
     <section class="escena" id="aura">
       <svg class="anillo" viewBox="0 0 200 200" aria-hidden="true">
         <g transform="rotate(-90 100 100)">
@@ -92,7 +93,11 @@
           <circle class="rick-punto" cx="100" cy="100" r="10" />
         </g>
       </svg>
+      <p class="escena-pregunta" id="escenaPregunta"></p>
+      <p class="aura-estado" id="charlaEstado" aria-live="polite"></p>
       <div class="respuesta-tinta" aria-live="polite">
+        <ol class="aura-historia" id="turnos" aria-label="Lo que ya le preguntaste"></ol>
+        <p class="aura-pregunta" id="auraPregunta"></p>
         <div id="auraRespuesta"></div>
         <figure class="cita" id="auraCita" hidden></figure>
         <p class="aura-cap" id="auraCap"></p>
@@ -100,17 +105,6 @@
       <p class="escena-aviso">Una simulación hecha con el libro <em>The Creative Act</em>, de Rick Rubin.</p>
     </section>
 
-    <aside class="charla-lado">
-      <h1 class="visualmente-oculto" id="charlaTit">Habla con Rick</h1>
-      <div class="charla-viva">
-        <p class="rotulo">Tu pregunta</p>
-        <p class="aura-pregunta" id="auraPregunta"></p>
-        <p class="aura-estado" id="charlaEstado" aria-live="polite"></p>
-        <p class="rotulo antes">Antes</p>
-        <ol class="aura-historia" id="turnos" aria-label="Lo que ya le preguntaste"></ol>
-      </div>
-      <p class="aura-aviso">Rick es una simulación basada en el libro <em>The Creative Act</em>, de Rick Rubin. No es él.</p>
-    </aside>
 
     <section class="lectura" id="lectura" aria-hidden="true">
       <p class="lectura-pregunta" id="lecturaPregunta"></p>
