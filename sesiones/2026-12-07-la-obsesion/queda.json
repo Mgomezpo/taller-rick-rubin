@@ -1,0 +1,98 @@
+{
+  "final": "Parce, yo a veces siento que las personas que estamos obsesionadas con algo nos sentimos súper juzgadas.\n\nHay tres formas de moverte: la motivación, la disciplina y la obsesión.\n\nLa motivación es cuando hay una meta que quieres lograr y te mueves hacia ella porque lo quieres hacer. Y esto, aunque es muy bueno, ese deseo no siempre está.\n\nHay veces que no queremos hacer las cosas, pero igual nos toca hacerlas. Ahí es donde entra la disciplina. Pero la disciplina empieza a generar fricción contigo y puede que no siempre sirva como arma.\n\nEntonces lo que nos queda es la obsesión, que es: voy a hacer que las cosas pasen, no importa cómo sea.\n\nY la obsesión no es algo que tú puedas llamar. Eso aparece cuando la preparación, el momento y la oportunidad se juntan y tú la sientes en tu estómago.\n\nEntonces no te quedes sentado: sigue ese gusanito que tienes adentro, eso que te está diciendo que persigas esa idea por más loca que sea.",
+  "stats": {
+    "palabras_antes": 285,
+    "palabras_despues": 169,
+    "porcentaje": 59,
+    "cortes_aplicados": 6,
+    "movimientos": 0,
+    "devueltos": 0,
+    "palabras_nuevas": 0,
+    "principios": {
+      "23 Rules": 1,
+      "27 Beginner's Mind": 1,
+      "47 Essence": 2,
+      "09 Look for Clues": 1,
+      "77 The Gatekeeper": 1
+    }
+  },
+  "cortes": [
+    {
+      "tipo": "corte",
+      "texto": "Pero aquí te voy a explicar por qué la obsesión es la mejor arma que tienes para lograr tus sueños.",
+      "n": 1,
+      "porque": "Anuncia lo que el post ya va a hacer. Después de «juzgadas» puedes entrar directo a las tres formas.",
+      "capitulo": "23",
+      "principio": "Rules",
+      "id": "c1",
+      "ronda": "poda",
+      "inicio": 105,
+      "fin": 204
+    },
+    {
+      "tipo": "corte",
+      "texto": "proactivamente",
+      "n": 1,
+      "porque": "Es una palabra de oficina. «Te mueves hacia ella porque lo quieres hacer» ya lo dice.",
+      "capitulo": "27",
+      "principio": "Beginner's Mind",
+      "id": "c2",
+      "ronda": "poda",
+      "inicio": 358,
+      "fin": 372
+    },
+    {
+      "tipo": "corte",
+      "texto": "Eso es lo que te mueve a lograr tus metas de forma más rápida.",
+      "n": 1,
+      "porque": "La misma promesa vuelve más abajo con la inercia, y ahí tiene más peso. Aquí la gastas antes de tiempo.",
+      "capitulo": "47",
+      "principio": "Essence",
+      "id": "c3",
+      "ronda": "poda",
+      "inicio": 761,
+      "fin": 823
+    },
+    {
+      "tipo": "corte",
+      "texto": "Si no la sigues, estás perdiendo la oportunidad más importante para lograr tus sueños y pasar a un siguiente nivel.",
+      "n": 1,
+      "porque": "Acabas de poner la obsesión en el estómago. Esta frase salta a una advertencia que cualquiera podría escribir y tapa lo que sentiste.",
+      "capitulo": "09",
+      "principio": "Look for Clues",
+      "id": "c4",
+      "ronda": "poda",
+      "inicio": 977,
+      "fin": 1092
+    },
+    {
+      "tipo": "duda",
+      "texto": "Porque si sigues esa obsesión y te metes de lleno en ella, vas a tener una inercia para lograr tus proyectos que en ningún otro momento hubieras podido obtener con la motivación o la disciplina.",
+      "n": 1,
+      "porque": "Vuelve a explicar que la obsesión gana a las otras dos, y eso ya se vio. Yo la quitaría. Si quieres que el marco de las tres formas cierre, se cierra aquí. Tú decides.",
+      "capitulo": "77",
+      "principio": "The Gatekeeper",
+      "id": "c5",
+      "ronda": "poda",
+      "inicio": 1245,
+      "fin": 1439
+    },
+    {
+      "tipo": "duda",
+      "texto": "Así que si sientes un llamado, si estás obsesionado con una idea de hacer un negocio, una aplicación o empezar una marca personal, sigue esa obsesión.",
+      "n": 1,
+      "porque": "Es la misma orden que la última línea, dicha más plana. Sin ella, el estómago pasa directo al gusanito. Pero la lista de negocio, aplicación y marca personal le dice a alguien que es con él. Tú decides si eso pesa más.",
+      "capitulo": "47",
+      "principio": "Essence",
+      "id": "u1",
+      "ronda": "ultima",
+      "inicio": 1094,
+      "fin": 1244
+    }
+  ],
+  "centro": "Eso aparece cuando la preparación, el momento y la oportunidad se juntan y tú la sientes en tu estómago",
+  "intocable": [],
+  "verificado": true,
+  "regla": "La pieza final solo tiene palabras del texto original. Rick quita y mueve; nunca escribe.",
+  "fecha": "2026-12-07T16:15:32.028Z"
+}

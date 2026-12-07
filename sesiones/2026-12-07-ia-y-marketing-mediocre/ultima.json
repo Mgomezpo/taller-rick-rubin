@@ -1,0 +1,16 @@
+{
+  "veredicto": "una-mas",
+  "dice": "Ahora se oye de corrido: la amenaza, la lista, la agencia y el dueño, y el cierre cae solo. Lo único que me frena es que dices que una persona hace el trabajo de un equipo, y tu propio ejemplo habla de la mitad del equipo. El número de la agencia es más fuerte que la frase general, y queda más chico que lo que prometiste.",
+  "cortes": [
+    {
+      "tipo": "duda",
+      "texto": "Yo creo que hoy una sola persona puede hacer el trabajo de un equipo completo. Le basta criterio y una IA bien configurada.",
+      "n": 1,
+      "porque": "Sin este párrafo la lista pasa directo a la agencia, y «IA bien configurada» aparece y se explica en el mismo momento. Pero aquí está «criterio», lo que le falta al mediocre. Tú decides si ese par de palabras vale el párrafo.",
+      "capitulo": "33",
+      "principio": "Crafting"
+    }
+  ],
+  "prueba": "Grábala dos veces en una toma cada una, con el párrafo de «Yo creo» y sin él. Escúchalas seguidas sin mirar el texto y quédate con la que no se te haga larga.",
+  "falta": "La agencia es inventada: «Piensa en». ¿Viste tú a un negocio o a una persona real que hizo esa cuenta, con cuántos clientes y cuánta gente?"
+}

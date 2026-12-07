@@ -1,0 +1,73 @@
+{
+  "final": "Empecé construyendo herramientas con IA para mí y después productos para otros. Con el primer producto en la calle descubrí lo que le pasa a casi todo dueño de negocio: el producto estaba listo y nadie se enteraba de que existía. Intenté hacer marketing como hacía todo lo demás: a mano, cuando me acordaba, con un prompt distinto cada vez. Cada post me llevaba una tarde y ninguno se parecía al anterior.\n\nEntonces lo traté como un problema de ingeniería. Escribe mi marca en archivos. Armé skills y motores en mi agente que leen esos archivos antes de escribir. Mi producción de contenido pasó de ocho horas por semana a una.\n\nEse mismo sistema lo apliqué con marcas de producto físico. Las fotos de producto dejaron de depender de un estudio externo y un drop de streetwear salió en 48 horas en lugar de tres semanas.\n\nHoy enseño a pensar con IA y empaqueté ese motor en Brand OS para que lo instales y lo operes en tu propio agente.",
+  "stats": {
+    "palabras_antes": 194,
+    "palabras_despues": 170,
+    "porcentaje": 88,
+    "cortes_aplicados": 4,
+    "movimientos": 0,
+    "devueltos": 0,
+    "palabras_nuevas": 0,
+    "principios": {
+      "07 The Vessel and the Filter": 1,
+      "27 Beginner's Mind": 1,
+      "47 Essence": 1,
+      "23 Rules": 1
+    }
+  },
+  "cortes": [
+    {
+      "tipo": "duda",
+      "texto": ": identidad, posicionamiento, voz, diseño, audiencia, oferta y pruebas",
+      "n": 1,
+      "porque": "«Escribe mi marca en archivos.» ya se entiende. Las siete palabras parecen un índice. Si quieres que el lector vea qué hay adentro, déjalas.",
+      "capitulo": "07",
+      "principio": "The Vessel and the Filter",
+      "id": "c1",
+      "ronda": "poda",
+      "inicio": 485,
+      "fin": 555
+    },
+    {
+      "tipo": "corte",
+      "texto": "Fijé un design system con tokens exactos.",
+      "n": 1,
+      "porque": "Quien tiene un producto que nadie conoce no sabe qué es un token. Esta frase le habla a otro programador.",
+      "capitulo": "27",
+      "principio": "Beginner's Mind",
+      "id": "c2",
+      "ronda": "poda",
+      "inicio": 557,
+      "fin": 598
+    },
+    {
+      "tipo": "corte",
+      "texto": " y renderizan en código",
+      "n": 1,
+      "porque": "La frase ya dice lo importante: leen tus archivos antes de escribir. Esto es cómo funciona por dentro y no cambia lo que la pieza cuenta.",
+      "capitulo": "47",
+      "principio": "Essence",
+      "id": "c3",
+      "ronda": "poda",
+      "inicio": 674,
+      "fin": 697
+    },
+    {
+      "tipo": "corte",
+      "texto": "(negocio aplicado, creatividad y sistemas) ",
+      "n": 1,
+      "porque": "Son tus categorías de trabajo, no algo que el lector necesite. Sin el paréntesis, la última frase llega más rápido a Brand OS.",
+      "capitulo": "23",
+      "principio": "Rules",
+      "id": "c4",
+      "ronda": "poda",
+      "inicio": 984,
+      "fin": 1027
+    }
+  ],
+  "centro": "Entonces lo traté como un problema de ingeniería",
+  "intocable": [],
+  "verificado": true,
+  "regla": "La pieza final solo tiene palabras del texto original. Rick quita y mueve; nunca escribe.",
+  "fecha": "2026-12-07T16:20:00.249Z"
+}

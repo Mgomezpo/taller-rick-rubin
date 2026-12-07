@@ -1,0 +1,31 @@
+{
+  "turnos": [
+    {
+      "quien": "tu",
+      "texto": "Grabo un video, lo edito tres veces y nunca siento que está listo. Termino publicando tarde o no publicando. ¿Cómo sé cuándo algo está terminado?"
+    },
+    {
+      "quien": "rick",
+      "respuesta": "No lo vas a sentir. Ese momento en que todo encaja y sabes que está listo casi nunca llega, y si lo esperas, el video se queda en la carpeta. La señal es otra. Cuando una edición ya no cambia lo que el video dice y solo mueve cosas de lugar, ya está. Tu tercera pasada probablemente no mejoró la primera. Solo te dejó no soltarla. Mira también esto: si la primera versión te gustaba y al pulirla dejó de gustarte, la buena era la primera. Un video no es tu obra entera. Es lo que viste esa semana, y el siguiente corrige lo que este no alcanzó. Pon el límite antes de grabar, no después: cuántas ediciones y qué día sale. Lo que quede dentro de ese límite es lo que estaba listo.",
+      "capitulos": [
+        {
+          "capitulo": "37",
+          "principio": "Completion",
+          "por_que": "Por qué los retoques infinitos son una forma de no soltar, y que cada pieza refleja solo un momento."
+        },
+        {
+          "capitulo": "19",
+          "principio": "Make It Up",
+          "por_que": "Bajar lo que está en juego: este video es un paso hacia el siguiente, no el examen final."
+        },
+        {
+          "capitulo": "34",
+          "principio": "Momentum",
+          "por_que": "Ponerte fechas propias para que la edición no se estire hasta que pierdas la conexión con el video."
+        }
+      ],
+      "prueba": "Toma el próximo video y dale una sola edición con un cronómetro de 40 minutos. Publícalo hoy aunque algo te pique. Anota en una línea qué te molestaba y fíjate en los comentarios si alguien lo nota.",
+      "devuelve": "¿Qué cambia de verdad entre tu primera edición y la tercera?"
+    }
+  ]
+}

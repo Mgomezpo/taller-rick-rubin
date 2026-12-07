@@ -1,0 +1,111 @@
+{
+  "final": "La IA está dejando sin trabajo a los profesionales mediocres de marketing.\n\nCopywriters, diseñadores gráficos, diseñadores web, editores de video, filmmakers, traffickers, media buyers.\n\nPiensa en una agencia que atendía diez clientes con seis personas. Esa agencia, si aprende a usar bien la IA, puede atender a muchos más con la mitad del equipo.\n\nSi eres dueño y tienes a alguien promedio, pregúntate qué parte de su trabajo haría una IA bien configurada. Bien configurada quiere decir que tenga escrito tu negocio.\n\nEscríbelo primero, y después decides quién lo ejecuta.",
+  "stats": {
+    "palabras_antes": 179,
+    "palabras_despues": 90,
+    "porcentaje": 50,
+    "cortes_aplicados": 7,
+    "movimientos": 0,
+    "devueltos": 0,
+    "palabras_nuevas": 0,
+    "principios": {
+      "47 Essence": 1,
+      "33 Crafting": 2,
+      "09 Look for Clues": 1,
+      "06 Awareness": 1,
+      "35 Point of View": 1,
+      "23 Rules": 1
+    }
+  },
+  "cortes": [
+    {
+      "tipo": "corte",
+      "texto": "A todos los que hacen su trabajo a medias.",
+      "n": 1,
+      "porque": "Dice otra vez lo que «mediocres» ya dijo en la frase anterior.",
+      "capitulo": "47",
+      "principio": "Essence",
+      "id": "c1",
+      "ronda": "poda",
+      "inicio": 75,
+      "fin": 117
+    },
+    {
+      "tipo": "corte",
+      "texto": "A quien entrega a medias, la IA le está quitando el lugar.",
+      "n": 1,
+      "porque": "Es la tercera vez que dices la misma amenaza. La lista de oficios sola ya la deja clara.",
+      "capitulo": "33",
+      "principio": "Crafting",
+      "id": "c2",
+      "ronda": "poda",
+      "inicio": 229,
+      "fin": 287
+    },
+    {
+      "tipo": "corte",
+      "texto": "Y las empresas ya lo están notando.",
+      "n": 1,
+      "porque": "Esto lo podría escribir cualquiera. La agencia de diez clientes lo muestra mejor, y viene justo después.",
+      "capitulo": "09",
+      "principio": "Look for Clues",
+      "id": "c3",
+      "ronda": "poda",
+      "inicio": 413,
+      "fin": 448
+    },
+    {
+      "tipo": "corte",
+      "texto": "Esa es la cuenta que cualquier dueño empieza a hacer.",
+      "n": 1,
+      "porque": "Explica la cuenta que el lector acaba de hacer solo. El párrafo siguiente ya le habla al dueño.",
+      "capitulo": "06",
+      "principio": "Awareness",
+      "id": "c4",
+      "ronda": "poda",
+      "inicio": 612,
+      "fin": 665
+    },
+    {
+      "tipo": "corte",
+      "texto": "Entonces, la IA te va a reemplazar si eres mediocre.",
+      "n": 1,
+      "porque": "Es la conclusión que repite tu primera línea. Además le habla al profesional justo cuando la pieza ya pasó al dueño.",
+      "capitulo": "35",
+      "principio": "Point of View",
+      "id": "c5",
+      "ronda": "poda",
+      "inicio": 667,
+      "fin": 719
+    },
+    {
+      "tipo": "duda",
+      "texto": "Si quieres ver qué tan listo está tu negocio, el diagnóstico está en el link de mi perfil.",
+      "n": 1,
+      "porque": "«Escríbelo primero, y después decides quién lo ejecuta» cierra mejor. Yo quitaría esta frase, pero tú sabes si este post tiene que llevar gente al diagnóstico.",
+      "capitulo": "23",
+      "principio": "Rules",
+      "id": "c6",
+      "ronda": "poda",
+      "inicio": 945,
+      "fin": 1035
+    },
+    {
+      "tipo": "duda",
+      "texto": "Yo creo que hoy una sola persona puede hacer el trabajo de un equipo completo. Le basta criterio y una IA bien configurada.",
+      "n": 1,
+      "porque": "Sin este párrafo la lista pasa directo a la agencia, y «IA bien configurada» aparece y se explica en el mismo momento. Pero aquí está «criterio», lo que le falta al mediocre. Tú decides si ese par de palabras vale el párrafo.",
+      "capitulo": "33",
+      "principio": "Crafting",
+      "id": "u1",
+      "ronda": "ultima",
+      "inicio": 289,
+      "fin": 412
+    }
+  ],
+  "centro": "Bien configurada quiere decir que tenga escrito tu negocio.",
+  "intocable": [],
+  "verificado": true,
+  "regla": "La pieza final solo tiene palabras del texto original. Rick quita y mueve; nunca escribe.",
+  "fecha": "2026-12-07T16:20:00.094Z"
+}

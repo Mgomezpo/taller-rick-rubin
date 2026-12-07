@@ -1,0 +1,11 @@
+{
+  "nota": "Me dejaste decidir: la pieza termina en el dueño, así que quito las veces que repites la amenaza y dejo la lista y la agencia como prueba de que va en serio.",
+  "cortes": [
+    { "tipo": "corte", "texto": "A todos los que hacen su trabajo a medias.", "n": 1, "porque": "Dice otra vez lo que «mediocres» ya dijo en la frase anterior.", "capitulo": "47", "principio": "Essence" },
+    { "tipo": "corte", "texto": "A quien entrega a medias, la IA le está quitando el lugar.", "n": 1, "porque": "Es la tercera vez que dices la misma amenaza. La lista de oficios sola ya la deja clara.", "capitulo": "33", "principio": "Crafting" },
+    { "tipo": "corte", "texto": "Y las empresas ya lo están notando.", "n": 1, "porque": "Esto lo podría escribir cualquiera. La agencia de diez clientes lo muestra mejor, y viene justo después.", "capitulo": "09", "principio": "Look for Clues" },
+    { "tipo": "corte", "texto": "Esa es la cuenta que cualquier dueño empieza a hacer.", "n": 1, "porque": "Explica la cuenta que el lector acaba de hacer solo. El párrafo siguiente ya le habla al dueño.", "capitulo": "06", "principio": "Awareness" },
+    { "tipo": "corte", "texto": "Entonces, la IA te va a reemplazar si eres mediocre.", "n": 1, "porque": "Es la conclusión que repite tu primera línea. Además le habla al profesional justo cuando la pieza ya pasó al dueño.", "capitulo": "35", "principio": "Point of View" },
+    { "tipo": "duda", "texto": "Si quieres ver qué tan listo está tu negocio, el diagnóstico está en el link de mi perfil.", "n": 1, "porque": "«Escríbelo primero, y después decides quién lo ejecuta» cierra mejor. Yo quitaría esta frase, pero tú sabes si este post tiene que llevar gente al diagnóstico.", "capitulo": "23", "principio": "Rules" }
+  ]
+}
