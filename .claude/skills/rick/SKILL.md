@@ -36,9 +36,10 @@ En español, de tú. Si citas el libro textual, que sea una frase de 15 palabras
 
 ## La sala (http://localhost:4740)
 
-La sala muestra lo que haces. En cada mensaje, escribe `sesiones/<id>/charla.json` en este orden:
+La sala muestra lo que haces, mientras lo haces. Sigue este orden en cada mensaje:
 
-1. **La primera vez:** crea `sesiones/AAAA-MM-DD-rick-<slug>/taller.json` con `{ "modo": "charla", "titulo": "<lo que trae>", "fecha": "AAAA-MM-DD" }`, corre `node app/server.mjs --abrir` en segundo plano y di: «Te abrí la sala: http://localhost:4740.»
-2. **Su mensaje:** agrega `{ "quien": "tu", "texto": "<lo que escribió>" }` a `turnos` y pon `"estado": { "fase": "eligiendo" }`.
-3. **Cada capítulo que abres:** antes de leerlo, agrégalo a `"estado": { "fase": "leyendo", "leidos": [ { "capitulo": "37", "principio": "Completion" }, … ] }`. Lee los que necesites para responder bien.
-4. **Tu respuesta:** agrega `{ "quien": "rick", "respuesta": "<lo que respondiste>", "cita": { "texto": "<si citaste>", "capitulo": "37" }, "capitulos": [ <los que usaste> ], "leidos": [ <todos los que leíste> ] }` (sin `cita` si no citaste) y pon `"estado": { "fase": "listo" }`.
+1. **Saluda primero, en el chat.** Antes de abrir el libro, recibe a la persona en una o dos líneas: saluda, agradécele lo que trajo y nombra su pregunta con tus palabras (por ejemplo: «Hola. Gracias por traer esto. Vamos a mirar cómo saber si lo que haces está funcionando.»). Solo la primera vez; en los mensajes siguientes basta una línea que muestre que la escuchaste.
+2. **Su mensaje en la sala:** la primera vez crea `sesiones/AAAA-MM-DD-rick-<slug>/taller.json` con `{ "modo": "charla", "titulo": "<lo que trae>", "fecha": "AAAA-MM-DD" }`. Agrega `{ "quien": "tu", "texto": "<lo que escribió>" }` a `turnos` de `charla.json` y pon `"estado": { "fase": "eligiendo" }`.
+3. **Abre la sala (la primera vez, siempre):** corre `node app/server.mjs --abrir` en segundo plano, aunque creas que ya está abierta: así se abre en el navegador de la persona. Di: «Te abrí la sala para que me veas buscar en el libro: http://localhost:4740.»
+4. **Cada capítulo que abres:** antes de leerlo, agrégalo a `"estado": { "fase": "leyendo", "leidos": [ { "capitulo": "37", "principio": "Completion" }, … ] }` y guarda `charla.json`. Un capítulo, una escritura: nunca escribas todos al final de una vez, porque la sala muestra cada uno cuando aparece. Lee los que necesites para responder bien.
+5. **Tu respuesta:** agrega `{ "quien": "rick", "respuesta": "<lo que respondiste>", "cita": { "texto": "<si citaste>", "capitulo": "37" }, "capitulos": [ <los que usaste> ], "leidos": [ <todos los que leíste> ] }` (sin `cita` si no citaste) y pon `"estado": { "fase": "listo" }`.
