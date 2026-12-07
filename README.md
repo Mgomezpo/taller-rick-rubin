@@ -1,5 +1,7 @@
 # Taller de Rick Rubin
 
+![Taller de Rick Rubin](docs/banner.png)
+
 Habla con Rick cuando estés trabado con algo que creas: no sabes cómo empezar, no terminas, no publicas, te comparas o perdiste las ganas. Él busca en *The Creative Act* los capítulos que tocan tu caso, los lee y te responde. En tu navegador ves cómo recorre el libro y su respuesta en tinta.
 
 > Rick es una simulación hecha con el libro *The Creative Act: A Way of Being*, de Rick Rubin. No es él, no habla por él y él no participa ni respalda este taller. El taller no trae el texto del libro: para las ideas completas, cómpralo y léelo.
@@ -41,10 +43,10 @@ La primera vez, Rick te saluda y abre la sala en el navegador de la app de Claud
 
 ## Qué ves en la sala
 
-1. Tu pregunta aparece arriba y el anillo empieza a correr: Rick está buscando en el libro.
+1. El anillo empieza a correr: Rick está buscando en el libro.
 2. La tinta se derrama desde el punto y el anillo se vuelve una rueda con los 78 capítulos. Cada capítulo que Rick lee jala las ondas hacia su marca, y al lado ves su número y su nombre.
 3. Todo se escurre de vuelta al punto, el anillo se encoge y desaparece.
-4. La respuesta aparece en tinta, línea por línea. A veces trae una cita corta del libro, escrita a mano, y al final los capítulos que usó.
+4. Aparece tu pregunta y debajo la respuesta, en tinta, línea por línea. A veces trae una cita corta del libro, escrita a mano, y al final los capítulos que usó.
 
 Arriba tienes **Cómo funciona** (los pasos y ejemplos para empezar) y **Sesiones** (tus charlas anteriores, para volver a verlas). Tus charlas se guardan en `sesiones/` y no salen de tu computador.
 
@@ -67,6 +69,7 @@ Así Rick puede citar frases cortas, copiadas de tu copia. Sin el libro, lee las
 | `sesiones/` | Cada charla en su carpeta. La que viene es de ejemplo |
 | `libro/` | Tu copia del libro, si la tienes (opcional, no se sube) |
 | `app/` | La sala: un servidor de Node sin dependencias y una página |
+| `docs/` | Dónde funciona el taller y el banner |
 | `scripts/` | Traer tu copia del libro, armar el mapa y exportar la sala |
 | `tests/` | Pruebas de la sala (`npm test`) |
 
@@ -75,4 +78,4 @@ Así Rick puede citar frases cortas, copiadas de tu copia. Sin el libro, lee las
 - La idea de una sala que solo mira mientras Claude Code trabaja viene del Roast Room de AI Automation Society (Nate Herk) (licencia MIT). Este taller no copia su código.
 - Las ideas de fondo son de Rick Rubin, en *The Creative Act: A Way of Being* (Penguin Press, 2023). Las notas de `cerebro/` son paráfrasis propias para comentar y enseñar, no citas.
 
-Hecho por Miguel Gómez. Licencia MIT para el código (ver `LICENSE`).
+Hecho por Miguel Gómez. El código tiene licencia MIT: ver `LICENSE`.

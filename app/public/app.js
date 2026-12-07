@@ -461,7 +461,7 @@ function escucharVivo() {
       return;
     }
     const nueva = await json(url.sesion(ev.id)).catch(() => null);
-    if (!nueva || !nueva.charla || nueva.etapa === "queda" || !(nueva.charla.turnos || []).length) return;
+    if (!nueva || !nueva.charla || !(nueva.charla.turnos || []).length) return;
     // Una charla nueva en vivo manda: reemplaza lo que se esté mirando.
     reproducir(ev.id, { vivo: true });
   };
@@ -489,7 +489,7 @@ function escucharVivo() {
   const grabada = lista.find((s) => s.ejemplo) || lista[0];
   if (grabada) { $("verGrabada").dataset.id = grabada.id; $("verGrabada").hidden = false; }
   if (pedida && lista.some((s) => s.id === pedida)) return reproducir(pedida);
-  const vivo = lista.find((s) => s.etapa !== "queda" && Date.now() - s.actualizado < 10 * 60 * 1000);
+  const vivo = lista.find((s) => Date.now() - s.actualizado < 10 * 60 * 1000);
   if (vivo) return reproducir(vivo.id, { vivo: true });
   mostrarPortada();
 })();
