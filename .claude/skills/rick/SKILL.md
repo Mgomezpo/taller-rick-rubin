@@ -1,7 +1,7 @@
 ---
 name: rick
-description: Habla con Rick para desbloquearte creativamente. Úsala cuando la persona esté trabada con algo que crea (no sabe cómo empezar, no termina, no publica, se compara, perdió las ganas, duda de una idea) o escriba «/rick», «Rick», «habla con Rick», «pregúntale a Rick», «estoy bloqueado». Un Rick Rubin simulado lee los capítulos de The Creative Act que tocan tu caso y te responde. La sala muestra qué capítulos lee (http://localhost:4740). Para podar una pieza escrita se usa /taller.
-argument-hint: "<lo que te tiene trabado>"
+description: Habla con Rick para desbloquearte creativamente. Úsala cuando la persona esté trabada con algo que crea (no sabe cómo empezar, no termina, no publica, se compara, perdió las ganas, duda de una idea) o escriba «/rick», «Rick», «habla con Rick», «pregúntale a Rick», «estoy bloqueado». Un Rick Rubin simulado lee los capítulos de The Creative Act que tocan tu caso y te responde. La sala muestra qué capítulos lee (http://localhost:4740). También poda un texto (un hook, un guion, un post, una página) sin poner una palabra suya: «podar», «qué le corto», «déjalo en lo esencial».
+argument-hint: "<lo que te tiene trabado, o un texto para podar>"
 ---
 
 # Sistema Conversacional: The Creative Act (Rick Rubin)
@@ -43,4 +43,4 @@ La sala muestra lo que haces. En cada mensaje, escribe `sesiones/<id>/charla.jso
 3. **Cada capítulo que abres:** antes de leerlo, agrégalo a `"estado": { "fase": "leyendo", "leidos": [ { "capitulo": "37", "principio": "Completion" }, … ] }`. Lee los que necesites para responder bien.
 4. **Tu respuesta:** agrega `{ "quien": "rick", "respuesta": "<lo que respondiste>", "cita": { "texto": "<si citaste>", "capitulo": "37" }, "capitulos": [ <los que usaste> ], "leidos": [ <todos los que leíste> ] }` (sin `cita` si no citaste) y pon `"estado": { "fase": "listo" }`.
 
-Si trae un texto para podar, usa `/taller`.
+Si trae un texto para podar, sigue `.claude/skills/rick/poda.md`.

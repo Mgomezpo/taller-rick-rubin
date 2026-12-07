@@ -1,10 +1,14 @@
 # Taller de Rick Rubin
 
-Habla con Rick cuando estés trabado con algo que creas. Él busca el capítulo de *The Creative Act* que toca, lo lee y te responde en pocas líneas. En tu navegador lo ves alrededor del libro, con el capítulo abierto mientras lee.
+Habla con Rick cuando estés trabado con algo que creas. Él busca en *The Creative Act* los capítulos que tocan tu caso, los lee y te responde. En tu navegador ves cómo recorre el libro y su respuesta en tinta.
 
-También le puedes pasar un texto (un hook, un guion, un post, una página) para que lo pode sin poner una sola palabra suya. Todo corre dentro de Claude Code.
+También le puedes pasar un texto (un hook, un guion, un post, una página) para que lo pode sin poner una sola palabra suya. Todo entra por un solo comando, `/rick`, dentro de Claude Code.
 
 > Rick es una simulación hecha con notas propias del libro *The Creative Act: A Way of Being*, de Rick Rubin. No es él, no habla por él y él no participa ni respalda este taller. El taller no trae el texto del libro: para las ideas completas, cómpralo y léelo.
+
+## Dónde funciona
+
+Solo en **Claude Code** (la pestaña Code de la app de escritorio de Claude, la terminal o tu editor). No funciona en el chat normal de Claude, en ChatGPT ni en otras apps. El detalle está en [docs/DONDE-FUNCIONA.md](docs/DONDE-FUNCIONA.md).
 
 ## Lo que necesitas
 
@@ -22,7 +26,7 @@ cd taller-rick-rubin
 
 O abre Claude Code en cualquier carpeta y dile: «Clona github.com/Mgomezpo/taller-rick-rubin y arranca la sala del taller.»
 
-`/rick` y `/taller` aparecen cuando abres Claude Code dentro de la carpeta `taller-rick-rubin`.
+`/rick` aparece cuando abres Claude Code dentro de la carpeta `taller-rick-rubin`.
 
 ## Empezar (2 pasos)
 
@@ -40,10 +44,10 @@ O abre Claude Code en cualquier carpeta y dile: «Clona github.com/Mgomezpo/tall
 Para podar un texto tuyo:
 
 ```
-/taller Este es el hook de mi próximo reel: ...
+/rick pódame esto: Este es el hook de mi próximo reel: ...
 ```
 
-## Podar un texto con /taller
+## Podar un texto
 
 1. **Escuchar.** Rick lee tu pieza entera, te dice qué quiere ser y marca su centro, la parte con más vida. El centro no se corta.
 2. **Una pregunta.** Te pregunta qué no puedes perder. Lo que digas queda intocable.
@@ -55,9 +59,9 @@ Al final puedes descargar una imagen para compartir (antes y después), un PDF c
 
 ## Hablar con Rick
 
-Con `/rick` y lo que te tiene trabado. Rick tiene en su cabeza un mapa de los 78 capítulos del libro: elige el que nombra lo que te pasa, lo lee y te responde en dos a cinco líneas, sobre tu caso. Al final te dice qué capítulo leyó. Sigue escribiéndole y la charla continúa.
+Con `/rick` y lo que te tiene trabado. Rick tiene un mapa de los 78 capítulos del libro y de cómo se tocan entre sí: elige los que nombran lo que te pasa, los lee y te responde sobre tu caso. Al final te dice qué capítulos usó. Sigue escribiéndole y la charla continúa.
 
-En la sala lo ves pasar: tu pregunta arriba, Rick como un aura alrededor del libro, el capítulo que está leyendo y después su respuesta.
+En la sala lo ves pasar: el anillo corre mientras busca, la pantalla se pone negra y se enciende cada capítulo que lee, y después aparece su respuesta en tinta.
 
 ### Con tu copia del libro
 
@@ -81,20 +85,19 @@ Si alguna palabra de la versión final no estaba en tu texto, sale en rojo. Lo d
 
 ## Sin la sala
 
-Puedes usar `/taller` sin prender la sala. Rick trabaja igual y te deja el resumen en el chat; todo queda guardado en `sesiones/<fecha>-<nombre>/`. Cuando prendas la sala, la sesión aparece en «Sesiones» y se reproduce tal como pasó.
+Puedes podar sin prender la sala. Rick trabaja igual y te deja el resumen en el chat; todo queda guardado en `sesiones/<fecha>-<nombre>/`. Cuando prendas la sala, la sesión aparece en «Sesiones» y se reproduce tal como pasó.
 
 Modo rápido, sin pregunta ni última escucha:
 
 ```
-/taller rápido <tu pieza>
+/rick pódame esto rápido: <tu pieza>
 ```
 
 ## Carpetas
 
 | Carpeta | Qué hay |
 |---|---|
-| `.claude/skills/rick/` | La skill `/rick`: cómo habla Rick y el mapa de los capítulos |
-| `.claude/skills/taller/` | La skill `/taller`: el orden de una poda |
+| `.claude/skills/rick/` | La skill `/rick`: cómo habla Rick, el mapa de los capítulos y los pasos de una poda (`poda.md`) |
 | `.claude/agents/rick-rubin.md` | Rick: cómo escucha, cómo poda y qué devuelve |
 | `cerebro/` | Notas propias, en español, de los capítulos del libro (no es el libro) |
 | `sesiones/` | Cada sesión en su carpeta. Las que vienen son de ejemplo |

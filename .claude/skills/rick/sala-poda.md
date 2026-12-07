@@ -1,6 +1,6 @@
 # Archivos de una sesión (lo que la sala lee)
 
-La sala (`npm start`, http://localhost:4740) vigila `sesiones/` y reproduce cada sesión a medida que aparecen sus archivos. JSON plano: sin comentarios ni comas al final. Escríbelos en este orden.
+La sala (http://localhost:4740) vigila `sesiones/` y reproduce cada sesión a medida que aparecen sus archivos. JSON plano: sin comentarios ni comas al final. Escríbelos en este orden.
 
 | Orden | Archivo | Cuándo |
 |:-:|---|---|

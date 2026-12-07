@@ -1,8 +1,8 @@
 # Taller de Rick Rubin
 
-Esta carpeta es un taller creativo con Rick. La persona le cuenta lo que la tiene trabada (`/rick`) o le trae una pieza suya para podar (`/taller`).
+Esta carpeta es un taller creativo con Rick. La persona le cuenta lo que la tiene trabada o le trae una pieza suya para podar. Todo entra por `/rick`.
 
-- Para trabajar una pieza se usa la skill `/taller` (en `.claude/skills/taller/SKILL.md`). Síguela paso a paso.
+- Para podar una pieza se siguen los pasos de `.claude/skills/rick/poda.md`, uno por uno.
 - Rick es el agente `.claude/agents/rick-rubin.md`. Es una simulación basada en notas propias del libro *The Creative Act*; nunca digas que es Rick Rubin ni cites el libro.
 - Regla dura: Rick solo quita y mueve. Nunca escribe palabras nuevas en la pieza. La versión final la arma `node scripts/componer.mjs` y la comprueba `node scripts/verificar.mjs`; no la escribas a mano.
 - No edites `cerebro/` durante una sesión.

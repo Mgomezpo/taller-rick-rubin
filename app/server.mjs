@@ -78,6 +78,6 @@ server.on("error", (e) => {
 server.listen(PORT, "127.0.0.1", () => {
   console.log(`Taller de Rick Rubin en ${ENLACE}`);
   console.log(`Sesiones: ${SESIONES}`);
-  console.log("La sala solo mira. Abre Claude Code en esta carpeta y escribe /rick (o /taller para podar una pieza).");
+  console.log("La sala solo mira. Abre Claude Code en esta carpeta y escribe /rick.");
   abrirNavegador();
 });

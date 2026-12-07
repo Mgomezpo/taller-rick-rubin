@@ -1,28 +1,26 @@
----
-name: taller
-description: El Taller de Rick Rubin. Úsala cuando la persona traiga algo que está creando (un hook, un guion, un post, un caption, el texto de una página, una idea, una letra) y quiera que «Rick», «Rick Rubin» o «el taller» lo escuche, lo pode o le diga qué sobra; también con «podar», «qué le corto», «déjalo en lo esencial», «pásalo por el taller». Si la persona está trabada y quiere hablar con Rick, no podar un texto, eso es /rick. Un Rick Rubin simulado, hecho con notas propias de The Creative Act, escucha la pieza, le hace una pregunta, marca cada corte con su principio y hace una última escucha. Solo quita y mueve fragmentos: la pieza final tiene cero palabras nuevas, y un script lo comprueba. Se ve en vivo en la sala (http://localhost:4740).
-argument-hint: "[tu texto o la ruta de un archivo] [--rapido] [--para <dónde va>]"
----
+# Podar un texto
+
+Cuando la persona trae algo que está creando (un hook, un guion, un post, un caption, el texto de una página, una idea) y quiere que Rick lo escuche, lo pode o le diga qué sobra, sigue estos pasos. Si pide «rápido», usa el modo rápido.
 
 ## Qué hace
 
-Corre una sesión del Taller: **escuchar → tu respuesta → podar → última escucha → lo que queda**. Tú eres el **asistente del estudio**: preparas la sesión, le pasas el trabajo a Rick, escribes los archivos, corres los scripts y le muestras el resultado a la persona. **Nunca podas tú ni opinas sobre la pieza**: eso es de Rick. Mecanismo completo: `docs/MECANISMO.md`. Formato de cada archivo: `references/sala.md`.
+Corre una sesión del Taller: **escuchar → tu respuesta → podar → última escucha → lo que queda**. Tú eres el **asistente del estudio**: preparas la sesión, le pasas el trabajo a Rick, escribes los archivos, corres los scripts y le muestras el resultado a la persona. **Nunca podas tú ni opinas sobre la pieza**: eso es de Rick. Mecanismo completo: `docs/MECANISMO.md`. Formato de cada archivo: `.claude/skills/rick/sala-poda.md`.
 
 Rick es el agente `rick-rubin` (`.claude/agents/rick-rubin.md`). Si ese tipo de agente no está registrado en esta sesión, usa `general-purpose` y empieza su indicación con: «Lee `.claude/agents/rick-rubin.md` y sigue sus instrucciones al pie de la letra. Eres Rick.»
 
 ## Modos
 
 - **Completo** (por defecto): Rick escucha, hace una pregunta, poda y hace la última escucha. Tres llamadas a Rick.
-- **Rápido** (`--rapido`): sin pregunta. Escucha y poda en una sola llamada, luego la última escucha. Dos llamadas.
-Si la persona no trae una pieza sino una pregunta o un bloqueo («no sé cómo empezar», «nunca termino»), eso es `/rick`: sigue esa skill.
+- **Rápido** (si pide «rápido»): sin pregunta. Escucha y poda en una sola llamada, luego la última escucha. Dos llamadas.
+Si la persona no trae una pieza sino una pregunta o un bloqueo («no sé cómo empezar», «nunca termino»), es una charla: vuelve a `SKILL.md`.
 
 ## Paso 1 · La obra
 
 1. Toma la pieza: el texto que trajo la persona o el contenido del archivo que nombró. Si no trajo nada, pídeselo en una línea («Pega aquí lo que estás creando: un hook, un guion, un post, una página…») y espera.
 2. **Cópiala tal cual.** No corrijas nada, ni una tilde. Si viene con formato Markdown, se queda.
 3. Si pasa de 1.500 palabras, dile que el Taller trabaja mejor con una pieza de hasta 1.500 y pregúntale qué parte trae; si dice «toda», sigue.
-4. Crea `sesiones/AAAA-MM-DD-<slug>/` (slug de 2 a 5 palabras de la pieza, sin tildes). Escribe `obra.md` (la pieza, nada más) y `taller.json` (`references/sala.md`).
-5. Dile una vez: «Míralo en vivo en http://localhost:4740 (si la sala no está abierta: `npm start` en esta carpeta).» Si la persona pide abrirla, corre `npm start` en segundo plano.
+4. Crea `sesiones/AAAA-MM-DD-<slug>/` (slug de 2 a 5 palabras de la pieza, sin tildes). Escribe `obra.md` (la pieza, nada más) y `taller.json` (`.claude/skills/rick/sala-poda.md`).
+5. Dile una vez: «Míralo en vivo en http://localhost:4740 (si la sala no está abierta, ábrela).» Si no está abierta, corre `node app/server.mjs --abrir` en segundo plano.
 
 ## Paso 2 · Escucha
 

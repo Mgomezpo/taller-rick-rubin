@@ -62,7 +62,7 @@ En la sala, tú tienes la última palabra: **haces clic en cualquier tachón par
 
 ## Archivos de una sesión
 
-Cada sesión vive en `sesiones/AAAA-MM-DD-<slug>/` y se escribe en este orden (la sala los reproduce a medida que aparecen; especificación exacta en `.claude/skills/taller/references/sala.md`):
+Cada sesión vive en `sesiones/AAAA-MM-DD-<slug>/` y se escribe en este orden (la sala los reproduce a medida que aparecen; especificación exacta en `.claude/skills/rick/sala-poda.md`):
 
 | Orden | Archivo | Quién lo escribe |
 |:-:|---|---|
