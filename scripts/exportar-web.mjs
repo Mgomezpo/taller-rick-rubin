@@ -1,7 +1,7 @@
 // Exporta la sala como página estática: las sesiones de ejemplo se reproducen sin servidor.
 // Uso: node scripts/exportar-web.mjs <carpeta-destino>
 // Copia app/public, cambia la fuente a "estatica" y escribe datos/*.json.
-// Solo exporta sesiones marcadas "ejemplo": true en taller.json y ya terminadas (con queda.json).
+// Solo exporta charlas marcadas "ejemplo": true en taller.json.
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -23,7 +23,7 @@ fs.writeFileSync(html, cambiado);
 
 const datos = path.join(DEST, "datos");
 fs.mkdirSync(datos, { recursive: true });
-const lista = listarSesiones().filter((s) => s.ejemplo && (s.etapa === "queda" || s.etapa === "charla"));
+const lista = listarSesiones().filter((s) => s.ejemplo && s.etapa === "charla");
 if (!lista.length) { console.error("No hay sesiones de ejemplo terminadas para exportar."); process.exit(1); }
 for (const s of lista) {
   const completa = leerSesion(s.id);

@@ -18,68 +18,11 @@
       <span class="marca-taller">Taller</span>
       <span class="marca-de">de Rick Rubin</span>
     </button>
-    <ol class="pasos" id="pasos" aria-label="Progreso de la sesión">
-      <li data-paso="escucha"><span class="n">1</span>Escuchar</li>
-      <li data-paso="respuesta"><span class="n">2</span>Pregunta</li>
-      <li data-paso="poda"><span class="n">3</span>Podar</li>
-      <li data-paso="ultima"><span class="n">4</span>Última escucha</li>
-      <li data-paso="queda"><span class="n">5</span>Lo que queda</li>
-    </ol>
     <div class="barra-acciones">
       <button class="boton boton-suave" type="button" id="comoBtn">Cómo funciona</button>
       <button class="boton boton-suave" type="button" id="sesionesBtn">Sesiones</button>
     </div>
   </header>
-
-  <!-- Portada: no hay sesión abierta -->
-  <section class="portada" id="portada" hidden>
-    <p class="etiqueta"><span class="punto"></span><span id="portadaEstado">La sala está abierta</span></p>
-    <h1 class="portada-titulo">Trae algo que estés <span class="marcador">creando</span>.</h1>
-    <p class="portada-bajada">Rick lo escucha, lo poda y te devuelve lo esencial. No pone ni una palabra suya: lo que queda es tuyo.</p>
-    <div class="portada-comando" id="portadaComando">
-      <p class="mano">En Claude Code, en esta carpeta:</p>
-      <code>/rick pódame esto: <span>pega aquí tu hook, guion, post o página</span></code>
-      <p class="mano">O pregúntale algo sobre tu proceso creativo:</p>
-      <code>/rick <span>¿cómo sé cuándo algo está terminado?</span></code>
-    </div>
-    <div class="portada-acciones">
-      <button class="boton boton-tinta" type="button" id="ejemploBtn">Ver una sesión de ejemplo</button>
-      <button class="boton boton-suave" type="button" id="comoBtn2">Cómo funciona</button>
-    </div>
-  </section>
-
-  <!-- El estudio: la sesión -->
-  <main class="estudio" id="estudio" hidden>
-    <section class="hoja-envoltura" aria-label="Tu pieza">
-      <div class="hoja" id="hoja" tabindex="-1">
-        <div class="hoja-cab">
-          <p class="etiqueta" id="hojaTipo"></p>
-          <h1 class="hoja-titulo" id="hojaTitulo"></h1>
-          <p class="hoja-cuenta" aria-live="polite"><span id="cuentaPalabras">0</span> palabras</p>
-        </div>
-        <div class="hoja-cuerpo">
-          <div class="texto" id="texto"></div>
-          <div class="margen" id="margen" aria-hidden="true"></div>
-        </div>
-        <p class="hoja-ayuda" id="hojaAyuda" hidden>Toca un tachón para devolverlo. Lo que queda se vuelve a armar solo.</p>
-      </div>
-    </section>
-
-    <aside class="rick" aria-label="Rick">
-      <div class="rick-ficha">
-        <div class="rick-cara" id="rickCara" aria-hidden="true">
-          <span class="ondas"><i></i><i></i><i></i><i></i><i></i></span>
-        </div>
-        <div>
-          <p class="rick-nombre">Rick</p>
-          <p class="rick-sub">Simulación basada en <em>The Creative Act</em></p>
-          <p class="rick-estado" id="rickEstado" aria-live="polite"></p>
-        </div>
-      </div>
-      <div class="rick-habla" id="habla" aria-live="polite"></div>
-      <ol class="lista-cortes" id="listaCortes" aria-label="Cortes"></ol>
-    </aside>
-  </main>
 
   <!-- Rick: la tapa del libro hecha sala. El punto es Rick; el anillo, su atención; lo negro, el libro por dentro. -->
   <main class="aura-sala" id="charla" hidden aria-labelledby="charlaTit">
@@ -116,48 +59,6 @@
     </section>
   </main>
 
-  <!-- Lo que queda -->
-  <section class="queda" id="queda" hidden aria-labelledby="quedaTitulo">
-    <div class="queda-interior">
-      <div class="queda-cab">
-        <p class="etiqueta">Lo que queda</p>
-        <div class="sello" id="sello" hidden>Está.</div>
-      </div>
-      <div class="cifras" id="cifras"></div>
-      <h2 class="visualmente-oculto" id="quedaTitulo">Lo que queda de tu pieza</h2>
-      <blockquote class="final" id="final"></blockquote>
-      <p class="cero" id="cero"></p>
-      <div class="queda-acciones">
-        <button class="boton boton-tinta" type="button" id="pngBtn">Descargar imagen</button>
-        <button class="boton boton-suave" type="button" id="pdfBtn">Descargar PDF</button>
-        <button class="boton boton-suave" type="button" id="copiarBtn">Copiar el texto</button>
-        <button class="boton boton-suave" type="button" id="antesBtn">Ver antes y después</button>
-      </div>
-      <div class="tarjetas">
-        <article class="tarjeta">
-          <p class="mano">Una prueba</p>
-          <p id="prueba"></p>
-        </article>
-        <article class="tarjeta">
-          <p class="mano">Lo que falta (lo traes tú)</p>
-          <p id="falta"></p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <div class="subtitulo" id="subtitulo" aria-hidden="true" hidden></div>
-
-  <div class="controles" id="controles" hidden>
-    <span class="controles-info" id="controlesInfo"></span>
-    <div class="velocidad" role="group" aria-label="Velocidad">
-      <button type="button" data-vel="1" aria-pressed="true">1x</button>
-      <button type="button" data-vel="2" aria-pressed="false">2x</button>
-    </div>
-    <button type="button" class="boton boton-suave boton-chico" id="saltarBtn">Saltar al final</button>
-    <button type="button" class="boton boton-suave boton-chico" id="repetirBtn">Repetir</button>
-  </div>
-
   <dialog class="dialogo" id="sesionesDlg" aria-labelledby="sesionesTit">
     <h2 id="sesionesTit">Sesiones</h2>
     <p class="suave">Cada una se reproduce tal como pasó.</p>
@@ -177,7 +78,6 @@
     <div class="ejemplos" id="ejemplos"></div>
     <p class="conexion" id="conexion" hidden></p>
     <button class="enlace" type="button" id="verGrabada" hidden>Ver una charla grabada</button>
-    <p class="como-poda"><strong>¿Tienes un texto para podar?</strong> Escribe <code>/rick pódame esto:</code> y pega tu pieza. Rick le quita lo que sobra sin poner una palabra suya.</p>
     <p class="suave">Rick es una simulación hecha con el libro <em>The Creative Act: A Way of Being</em>, de Rick Rubin. No es él, no habla por él y él no participa ni respalda este taller. Para las ideas completas, lee el libro.</p>
     <form method="dialog"><button class="boton boton-suave">Cerrar</button></form>
   </dialog>
@@ -185,7 +85,6 @@
   <div class="aviso-flotante" id="toast" role="status" hidden></div>
   <p class="aviso">Rick es una simulación basada en el libro <em>The Creative Act</em>, de Rick Rubin. No es él ni habla por él. · Taller hecho por Miguel Gómez</p>
 
-  <script src="vendor/jspdf.umd.min.js" defer></script>
   <script type="module" src="app.js"></script>
 </body>
 </html>

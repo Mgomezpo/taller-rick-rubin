@@ -22,7 +22,6 @@ SOFTWARE.
 
 The license covers the code. The idea of a room that only watches while
 Claude Code works comes from the Roast Room by AI Automation Society (MIT).
-jsPDF is bundled under its own MIT license (app/public/vendor/jspdf-LICENSE.txt).
 The notes in cerebro/ are original paraphrases written for commentary and
 education. They are not the text of "The Creative Act: A Way of Being" by
 Rick Rubin, and the "Rick" in this workshop is a simulation, not Rick Rubin.

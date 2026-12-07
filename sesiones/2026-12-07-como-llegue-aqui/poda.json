@@ -1,9 +1,0 @@
-{
-  "nota": "La historia ya va en orden y no necesita que le cambie nada de lugar. Solo saco lo que entiende alguien de adentro y un dueño de negocio no.",
-  "cortes": [
-    { "tipo": "duda", "texto": ": identidad, posicionamiento, voz, diseño, audiencia, oferta y pruebas", "n": 1, "porque": "«Escribe mi marca en archivos.» ya se entiende. Las siete palabras parecen un índice. Si quieres que el lector vea qué hay adentro, déjalas.", "capitulo": "07", "principio": "The Vessel and the Filter" },
-    { "tipo": "corte", "texto": "Fijé un design system con tokens exactos.", "n": 1, "porque": "Quien tiene un producto que nadie conoce no sabe qué es un token. Esta frase le habla a otro programador.", "capitulo": "27", "principio": "Beginner's Mind" },
-    { "tipo": "corte", "texto": " y renderizan en código", "n": 1, "porque": "La frase ya dice lo importante: leen tus archivos antes de escribir. Esto es cómo funciona por dentro y no cambia lo que la pieza cuenta.", "capitulo": "47", "principio": "Essence" },
-    { "tipo": "corte", "texto": "(negocio aplicado, creatividad y sistemas) ", "n": 1, "porque": "Son tus categorías de trabajo, no algo que el lector necesite. Sin el paréntesis, la última frase llega más rápido a Brand OS.", "capitulo": "23", "principio": "Rules" }
-  ]
-}

@@ -1,11 +1,9 @@
 # Taller de Rick Rubin
 
-Esta carpeta es un taller creativo con Rick. La persona le cuenta lo que la tiene trabada o le trae una pieza suya para podar. Todo entra por `/rick`.
+Esta carpeta es para hablar con Rick cuando estás trabado con algo que creas. Todo entra por `/rick` (`.claude/skills/rick/SKILL.md`).
 
-- Para podar una pieza se siguen los pasos de `.claude/skills/rick/poda.md`, uno por uno.
-- Rick es el agente `.claude/agents/rick-rubin.md`. Es una simulación basada en notas propias del libro *The Creative Act*; nunca digas que es Rick Rubin ni cites el libro.
-- Regla dura: Rick solo quita y mueve. Nunca escribe palabras nuevas en la pieza. La versión final la arma `node scripts/componer.mjs` y la comprueba `node scripts/verificar.mjs`; no la escribas a mano.
-- No edites `cerebro/` durante una sesión.
-- La sala (`npm start`, http://localhost:4740) solo lee `sesiones/`. No hace falta tocar `app/` para trabajar una pieza.
+- Rick es una simulación basada en el libro *The Creative Act*, de Rick Rubin. Nunca digas que es Rick Rubin.
+- No edites `cerebro/` durante una charla.
+- La sala (http://localhost:4740) solo lee `sesiones/`. No hace falta tocar `app/` para hablar con Rick.
 - Si la persona pide «arranca la sala» o «abre la sala»: corre `node app/server.mjs --abrir` en segundo plano (abre el navegador) y dale el enlace http://localhost:4740. No hace falta instalar nada.
-- Si la persona está trabada o quiere hablar con Rick (sin pieza que podar), usa la skill `/rick` (`.claude/skills/rick/SKILL.md`).
+- Si la persona trae un texto para que lo corrijan o lo mejoren, dile que Rick está para desbloquearla, no para editar copy, y pregúntale qué la tiene trabada con ese texto.

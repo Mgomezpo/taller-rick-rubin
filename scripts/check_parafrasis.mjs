@@ -4,7 +4,7 @@
 // No incluimos el libro en este repositorio. Si tienes tu propio texto de The Creative Act en
 // archivos .md o .txt, pásale la carpeta:
 //   node scripts/check_parafrasis.mjs --libro <carpeta con el texto del libro> [--n 6]
-// Revisa todo lo que Rick lee: cerebro/*.md y .claude/agents/rick-rubin.md.
+// Revisa todo lo que Rick lee: cerebro/*.md.
 // Los encabezados (## …) se ignoran: llevan el título del capítulo en inglés a propósito.
 import fs from "node:fs";
 import path from "node:path";
@@ -36,7 +36,6 @@ if (!tejas.size) { console.error("No encontré texto del libro en esa carpeta.")
 
 const revisar = [
   ...fs.readdirSync(path.join(RAIZ, "cerebro")).filter((f) => f.endsWith(".md")).map((f) => path.join(RAIZ, "cerebro", f)),
-  path.join(RAIZ, ".claude", "agents", "rick-rubin.md"),
 ].filter((f) => fs.existsSync(f));
 
 let total = 0;

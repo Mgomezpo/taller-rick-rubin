@@ -7,7 +7,7 @@ const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..")
 export const SESIONES = path.join(RAIZ, "sesiones");
 const ARCHIVOS = ["taller.json", "obra.md", "escucha.json", "respuesta.json", "poda.json", "ultima.json", "queda.json", "charla.json"];
 
-const valido = (id) => /^[\w.-]+$/.test(id) && ["obra.md", "charla.json"].some((n) => fs.existsSync(path.join(SESIONES, id, n)));
+const valido = (id) => /^[\w.-]+$/.test(id) && fs.existsSync(path.join(SESIONES, id, "charla.json"));
 const leer = (dir, n) => { try { return fs.readFileSync(path.join(dir, n), "utf8"); } catch { return null; } };
 const json = (dir, n) => { const t = leer(dir, n); if (!t) return null; try { return JSON.parse(t); } catch { return null; } };
 

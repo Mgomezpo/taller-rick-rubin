@@ -16,7 +16,7 @@ Claude Code es la versión de Claude que puede leer y escribir archivos de una c
 
 | Dónde | ¿Funciona? | Qué pasa |
 |---|---|---|
-| **Claude Code**: pestaña Code de la app de escritorio de Claude, la terminal o tu editor (VS Code, JetBrains) | Sí, completo | Charla, poda y sala. |
+| **Claude Code**: pestaña Code de la app de escritorio de Claude, la terminal o tu editor (VS Code, JetBrains) | Sí, completo | La charla con Rick y la sala. |
 | **Cowork** (en la app de escritorio de Claude) | No lo hemos probado | Cowork trabaja en un espacio aparte de tu computador. Lo más probable es que Rick pueda responder, pero que la sala no se abra en tu navegador. |
 | **El chat normal de Claude** (claude.ai o la pestaña Chat de la app) | No | El chat no puede abrir la carpeta del taller ni prender la sala. |
 | **ChatGPT, Gemini u otras apps** | No | Están hechas de otra forma y no leen estas instrucciones. |

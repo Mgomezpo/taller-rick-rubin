@@ -2,14 +2,12 @@
   "name": "taller-rick-rubin",
   "version": "1.0.0",
   "private": true,
-  "description": "El Taller de Rick Rubin: trae algo que estés creando y un Rick Rubin simulado lo escucha, lo poda y te devuelve lo esencial, sin poner una sola palabra suya. Corre en tu Claude Code.",
+  "description": "El Taller de Rick Rubin: cuando estés trabado con algo que creas, un Rick Rubin simulado busca en The Creative Act los capítulos que tocan tu caso y te responde. Corre en Claude Code.",
   "type": "module",
   "scripts": {
     "start": "node app/server.mjs",
     "sala": "node app/server.mjs --abrir",
-    "test": "node --test",
-    "componer": "node scripts/componer.mjs",
-    "verificar": "node scripts/verificar.mjs"
+    "test": "node --test"
   },
   "engines": { "node": ">=20" }
 }
