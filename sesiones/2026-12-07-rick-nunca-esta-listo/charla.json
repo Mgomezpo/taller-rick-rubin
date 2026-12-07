@@ -1,0 +1,21 @@
+{
+  "turnos": [
+    {
+      "quien": "tu",
+      "texto": "Grabo un video, lo edito tres veces y nunca siento que está listo. Termino publicando tarde o no publicando."
+    },
+    {
+      "quien": "rick",
+      "respuesta": "Tres ediciones no te acercaron. Te dieron una razón para no soltarlo.\n\nUn video no te define. Es lo que viste esta semana.\n\nPonle fecha antes de grabar. Lo que quepa ahí es lo que estaba listo.",
+      "capitulos": [
+        {
+          "capitulo": "37",
+          "principio": "Completion"
+        }
+      ]
+    }
+  ],
+  "estado": {
+    "fase": "listo"
+  }
+}

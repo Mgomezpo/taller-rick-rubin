@@ -220,6 +220,7 @@ async function reproducir(id, { vivo = false } = {}) {
   if (S.charla) return reproducirCharla(tk, vivo);
   document.body.classList.remove("modo-charla");
   $("charla").hidden = true;
+  $("charla").classList.remove("reposo");
   $("estudio").hidden = false;
   $("controles").hidden = false;
   $("habla").innerHTML = "";
@@ -330,63 +331,106 @@ async function animarCortes(lista, ronda, tk) {
   }
 }
 
-// ---------- la charla ----------
-async function reproducirCharla(tk, vivo) {
+// ---------- Rick: el aura ----------
+let actual = null; // el intercambio que está en pantalla { q, a, caps }
+function entrarAura({ reposo = false } = {}) {
   document.body.classList.add("modo-charla");
+  $("portada").hidden = true;
   $("estudio").hidden = true;
+  $("queda").hidden = true;
   $("controles").hidden = true;
-  $("charla").hidden = false;
-  $("turnos").innerHTML = "";
-  $("charlaEstado").textContent = vivo ? "En vivo" : "Charla grabada";
+  subtitulo();
   marcarPaso("");
+  $("charla").hidden = false;
+  $("charla").classList.toggle("reposo", reposo);
+  $("charla").classList.remove("pensando", "leyendo");
+  $("auraPregunta").textContent = "";
+  $("auraRespuesta").innerHTML = "";
+  $("auraCap").textContent = "";
+  $("charlaEstado").textContent = reposo ? "Rick está en silencio" : "";
+  $("turnos").innerHTML = "";
+  $("capNum").textContent = "";
+  $("capTit").textContent = "";
+  actual = null;
+}
+const nombreCap = (c) => { const p = capitulo(c); return `Cap. ${p.n} · ${p.en}${p.es ? ` · ${p.es}` : ""}`; };
+function abrirCapitulo(caps) {
+  const c = (caps || [])[0];
+  if (!c) return;
+  const p = capitulo(c);
+  if ($("capNum").textContent === p.n && caps.length < 2) return;
+  $("capNum").textContent = caps.length > 1 ? caps.map((x) => capitulo(x).n).join(" · ") : p.n;
+  $("capTit").textContent = caps.length > 1 ? caps.map((x) => capitulo(x).en).join(" · ") : p.en;
+  const libro = $("libro");
+  libro.classList.remove("hojea"); void libro.offsetWidth; libro.classList.add("hojea");
+}
+function estadoAura(e) {
+  const sala = $("charla");
+  const fase = e?.fase || "eligiendo";
+  sala.classList.toggle("pensando", fase === "eligiendo");
+  sala.classList.toggle("leyendo", fase === "leyendo");
+  if (fase === "eligiendo") $("charlaEstado").textContent = "Rick busca el capítulo";
+  if (fase === "leyendo" && e.capitulos?.length) {
+    abrirCapitulo(e.capitulos);
+    $("charlaEstado").textContent = `Leyendo · ${e.capitulos.map(nombreCap).join(" y ")}`;
+  }
+}
+function guardarEnHistoria() {
+  if (!actual || !actual.a) return;
+  const li = document.createElement("li");
+  li.innerHTML = `<p class="q">${esc(actual.q)}</p><p class="a">${esc(actual.a)}</p>${actual.caps ? `<p class="a" style="opacity:.7;font-size:.8rem">${esc(actual.caps)}</p>` : ""}`;
+  $("turnos").prepend(li);
+}
+async function reproducirCharla(tk, vivo) {
+  entrarAura();
+  if (!vivo) $("charlaEstado").textContent = "Charla grabada";
   let i = 0;
   try {
     for (;;) {
       const turnos = S.charla?.turnos || [];
       if (i < turnos.length) {
-        pensando(false);
         const t = turnos[i++];
-        if (t.quien === "rick") await turnoRick(t, tk); else await turnoTu(t, tk);
+        if (t.quien === "rick") await turnoRick(t, tk); else await turnoTu(t, tk, i === turnos.length);
         continue;
       }
-      pensando(turnos.at(-1)?.quien === "tu");
-      await hasta(() => (S.charla?.turnos?.length || 0) > i, tk);
+      if (turnos.at(-1)?.quien === "tu") estadoAura(S.charla?.estado);
+      const firma = JSON.stringify(S.charla?.estado || {});
+      await hasta(() => (S.charla?.turnos?.length || 0) > i || JSON.stringify(S.charla?.estado || {}) !== firma, tk);
     }
   } catch (e) {
     if (!(e instanceof Cancelado)) { console.error(e); aviso("Algo falló al mostrar la charla."); }
   }
 }
-function pensando(on) {
-  $("charla").classList.toggle("pensando", on);
-  $("charlaEstado").textContent = on ? "Rick está pensando…" : $("charlaEstado").textContent.replace("Rick está pensando…", "Te escuchó");
-  const previa = document.querySelector(".turno.espera");
-  if (on && !previa) { const li = document.createElement("li"); li.className = "turno espera"; li.textContent = "Rick está pensando…"; $("turnos").appendChild(li); mostrar(li, "nearest", true); }
-  if (!on && previa) previa.remove();
+async function turnoTu(t, tk, esElUltimo) {
+  guardarEnHistoria();
+  actual = { q: t.texto || "", a: "", caps: "" };
+  $("auraRespuesta").innerHTML = "";
+  $("auraCap").textContent = "";
+  $("auraPregunta").textContent = t.texto || "";
+  $("charla").classList.remove("leyendo");
+  $("charla").classList.add("pensando");
+  $("charlaEstado").textContent = "Rick busca el capítulo";
+  if (!INCRUSTADA) window.scrollTo({ top: 0, behavior: QUIETO ? "auto" : "smooth" });
+  if (!esElUltimo) await pausa(1100, tk);
 }
-async function turnoTu(t, tk) {
-  const li = document.createElement("li");
-  li.className = "turno tu";
-  li.textContent = t.texto || "";
-  $("turnos").appendChild(li);
-  mostrar(li, "nearest", !QUIETO);
-  await pausa(500, tk);
-}
+// Quita la línea final «Cap. 37 · Completion» si Rick la dejó dentro de la respuesta: la sala la pone aparte.
+const sinFirma = (txt) => String(txt || "").replace(/\n+\s*Cap\.\s*\d+[^\n]*\s*$/i, "").trim();
 async function turnoRick(t, tk) {
-  const li = document.createElement("li");
-  li.className = "turno rick";
-  li.innerHTML = `<p class="mano" style="margin:0 0 .4rem">Rick</p><p class="r-texto"></p>`;
-  $("turnos").appendChild(li);
-  mostrar(li, "nearest", !QUIETO);
-  const destinoTxt = li.querySelector(".r-texto");
-  const partes = String(t.respuesta || "").split(/(\s+)/);
-  if (ver.saltar || QUIETO) destinoTxt.textContent = t.respuesta || "";
-  else for (let k = 0; k < partes.length; k++) { destinoTxt.textContent += partes[k]; if (k % 2 === 0) await pausa(28, tk); }
-  const extra = document.createElement("div");
-  const caps = (t.capitulos || []).map((c) => `<li>${chip(c)}${esc(c.por_que || "")}</li>`).join("");
-  extra.innerHTML = `${caps ? `<ul class="r-caps" aria-label="Capítulos para leer">${caps}</ul>` : ""}${t.prueba ? `<div class="r-prueba"><p class="mano">Pruébalo hoy</p><p style="margin:.2rem 0 0">${esc(t.prueba)}</p></div>` : ""}${t.devuelve ? `<p class="r-devuelve">${esc(t.devuelve)}</p>` : ""}`;
-  li.appendChild(extra);
-  mostrar(li, "nearest", !QUIETO);
-  await pausa(700, tk);
+  const yaLeia = $("charla").classList.contains("leyendo");
+  estadoAura({ fase: "leyendo", capitulos: t.capitulos });
+  await pausa(yaLeia ? 500 : 2400, tk);
+  $("charla").classList.remove("pensando", "leyendo");
+  $("charlaEstado").textContent = "";
+  const lineas = sinFirma(t.respuesta).split(/\n\s*\n|\n/).map((x) => x.trim()).filter(Boolean);
+  for (const l of lineas) {
+    const p = document.createElement("p");
+    p.textContent = l;
+    $("auraRespuesta").appendChild(p);
+    await pausa(Math.min(2200, 500 + l.length * 22), tk);
+  }
+  const caps = (t.capitulos || []).map(nombreCap).join(" y ");
+  $("auraCap").textContent = caps;
+  if (actual) { actual.a = lineas.join("\n"); actual.caps = caps; }
 }
 
 // ---------- lo que queda ----------
@@ -603,18 +647,12 @@ $("pdfBtn").addEventListener("click", () => {
 
 // ---------- portada, sesiones y vivo ----------
 async function listar() { try { return (await json(url.sesiones())).sesiones || []; } catch { return []; } }
+// Sin sesión abierta: Rick en silencio alrededor del libro.
 function mostrarPortada() {
   ver.token++;
   S = null;
-  document.body.classList.remove("modo-charla");
-  $("charla").hidden = true;
-  $("portada").hidden = false;
-  $("estudio").hidden = true;
-  $("queda").hidden = true;
-  $("controles").hidden = true;
-  subtitulo();
+  entrarAura({ reposo: true });
   if (!ESTATICA) history.replaceState(null, "", location.pathname);
-  marcarPaso("");
 }
 async function abrirSesiones() {
   const lista = await listar();
@@ -662,9 +700,9 @@ function escucharVivo() {
 (async function arrancar() {
   PRINCIPIOS = await json(url.principios()).catch(() => ({}));
   if (ESTATICA) {
-    $("portadaEstado").textContent = "Sesiones grabadas";
-    $("portadaComando").innerHTML = `<p class="mano">Mira a Rick podar piezas reales de Miguel:</p><div class="ejemplos" id="ejemplos"></div>`;
     const lista = await listar();
+    document.querySelector("#auraReposo > p").textContent = "Mira charlas y podas grabadas:";
+    document.querySelector("#auraReposo > code").hidden = true;
     $("ejemplos").innerHTML = lista.map((s) => `<button class="boton boton-suave" type="button" data-id="${esc(s.id)}">${esc(s.titulo)}</button>`).join("");
     $("ejemplos").addEventListener("click", (e) => { const b = e.target.closest("[data-id]"); if (b) reproducir(b.dataset.id); });
     $("ejemploBtn").hidden = true;

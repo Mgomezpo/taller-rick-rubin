@@ -1,7 +1,7 @@
 ---
 name: taller
-description: El Taller de Rick Rubin. Úsala cuando la persona traiga algo que está creando (un hook, un guion, un post, un caption, el texto de una página, una idea, una letra) y quiera que «Rick», «Rick Rubin» o «el taller» lo escuche, lo pode o le diga qué sobra; también con «podar», «qué le corto», «déjalo en lo esencial», «pásalo por el taller». También cuando quiera hablar con Rick o preguntarle algo sobre su proceso creativo («pregúntale a Rick», «habla con Rick», «/taller pregunta …»). Un Rick Rubin simulado, hecho con notas propias de The Creative Act, escucha la pieza, le hace una pregunta, marca cada corte con su principio y hace una última escucha. Solo quita y mueve fragmentos: la pieza final tiene cero palabras nuevas, y un script lo comprueba. Se ve en vivo en la sala (http://localhost:4740).
-argument-hint: "[tu texto o la ruta de un archivo] [--rapido] [--para <dónde va>] | pregunta <tu pregunta>"
+description: El Taller de Rick Rubin. Úsala cuando la persona traiga algo que está creando (un hook, un guion, un post, un caption, el texto de una página, una idea, una letra) y quiera que «Rick», «Rick Rubin» o «el taller» lo escuche, lo pode o le diga qué sobra; también con «podar», «qué le corto», «déjalo en lo esencial», «pásalo por el taller». Si la persona está trabada y quiere hablar con Rick, no podar un texto, eso es /rick. Un Rick Rubin simulado, hecho con notas propias de The Creative Act, escucha la pieza, le hace una pregunta, marca cada corte con su principio y hace una última escucha. Solo quita y mueve fragmentos: la pieza final tiene cero palabras nuevas, y un script lo comprueba. Se ve en vivo en la sala (http://localhost:4740).
+argument-hint: "[tu texto o la ruta de un archivo] [--rapido] [--para <dónde va>]"
 ---
 
 ## Qué hace
@@ -14,9 +14,7 @@ Rick es el agente `rick-rubin` (`.claude/agents/rick-rubin.md`). Si ese tipo de 
 
 - **Completo** (por defecto): Rick escucha, hace una pregunta, poda y hace la última escucha. Tres llamadas a Rick.
 - **Rápido** (`--rapido`): sin pregunta. Escucha y poda en una sola llamada, luego la última escucha. Dos llamadas.
-- **Charla** (`pregunta …`, o cuando la persona quiere hablar con Rick o preguntarle algo sobre crear y no trae una pieza para podar): ver «Charla con Rick» al final. No hay poda.
-
-Si no queda claro si trae una pieza para podar o una pregunta, pregúntaselo en una línea.
+Si la persona no trae una pieza sino una pregunta o un bloqueo («no sé cómo empezar», «nunca termino»), eso es `/rick`: sigue esa skill.
 
 ## Paso 1 · La obra
 
@@ -82,16 +80,3 @@ Menos de 250 palabras. Sin opinar tú sobre la pieza.
 ## Sin subagentes (Codex u otro entorno)
 
 Haz tú las tareas de Rick en orden, leyendo `.claude/agents/rick-rubin.md` y el cerebro antes de cada una, y escribe sus JSON. Al cambiar de tarea, deja de ser el asistente: Rick no sabe lo que el asistente piensa de la pieza.
-
-## Charla con Rick
-
-La persona le pregunta a Rick sobre su proceso creativo. Se ve en vivo en la sala igual que una poda.
-
-1. **La sesión.** Si en esta conversación ya hay una charla abierta, sigue en la misma carpeta. Si no, crea `sesiones/AAAA-MM-DD-charla-<slug>/` (slug de 2 a 4 palabras de la pregunta, sin tildes) con `taller.json`: `{ "modo": "charla", "titulo": "<la pregunta, hasta 80 caracteres>", "fecha": "AAAA-MM-DD" }`.
-2. **Su pregunta primero.** Agrega a `charla.json` el turno `{ "quien": "tu", "texto": "<la pregunta tal cual>" }` (si el archivo no existe, créalo como `{ "turnos": [ … ] }`) y escríbelo **antes** de llamar a Rick: así la sala muestra la pregunta y a Rick pensando. La primera vez di: «Míralo en http://localhost:4740 (si la sala no está abierta: `npm start` en esta carpeta).»
-3. **Rick responde.** Llama a Rick: «Tarea PREGUNTA. Sesión: `sesiones/<carpeta>`. Lee `charla.json`.» Agrega su JSON como turno `{ "quien": "rick", … }` al final de `turnos` y vuelve a escribir `charla.json`.
-4. **En el chat:** su respuesta tal cual, los capítulos en una línea cada uno (número, título y por qué), «Pruébalo hoy:» con la prueba, y la pregunta de vuelta si la hay. No agregues tu opinión.
-5. **Si la persona sigue preguntando** o contesta la pregunta de vuelta, repite desde el punto 2 en la misma carpeta. Si trae una pieza para podar, abre una sesión de taller normal.
-
-Rick no copia frases del libro ni siquiera si la persona tiene su copia en `libro/`: la usa para leer el capítulo y responde con sus palabras.
-

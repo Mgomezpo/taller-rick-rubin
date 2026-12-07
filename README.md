@@ -1,8 +1,8 @@
 # Taller de Rick Rubin
 
-Trae algo que estés creando. Rick lo escucha, lo poda y te devuelve lo esencial, sin poner una sola palabra suya.
+Habla con Rick cuando estés trabado con algo que creas. Él busca el capítulo de *The Creative Act* que toca, lo lee y te responde en pocas líneas. En tu navegador lo ves alrededor del libro, con el capítulo abierto mientras lee.
 
-Funciona con hooks, guiones, posts, páginas y cualquier texto que estés a punto de publicar. También puedes hablar con Rick y preguntarle sobre tu proceso creativo. Corre dentro de Claude Code y se ve en una sala en tu navegador.
+También le puedes pasar un texto (un hook, un guion, un post, una página) para que lo pode sin poner una sola palabra suya. Todo corre dentro de Claude Code.
 
 > Rick es una simulación hecha con notas propias del libro *The Creative Act: A Way of Being*, de Rick Rubin. No es él, no habla por él y él no participa ni respalda este taller. El taller no trae el texto del libro: para las ideas completas, cómpralo y léelo.
 
@@ -40,15 +40,19 @@ O abre Claude Code en cualquier carpeta y dile: «Clona github.com/Mgomezpo/tall
    claude
    ```
 
-3. Escribe `/taller` y pega tu pieza. Por ejemplo:
+3. Escríbele a Rick:
+
+   ```
+   /rick Grabo un video, lo edito tres veces y nunca siento que está listo.
+   ```
+
+   O pásale un texto para podar:
 
    ```
    /taller Este es el hook de mi próximo reel: ...
    ```
 
-Rick te hace una pregunta (o le dices «Decide tú, Rick») y la sala va mostrando cada paso mientras pasa.
-
-## Qué pasa en la sala
+## Podar un texto con /taller
 
 1. **Escuchar.** Rick lee tu pieza entera, te dice qué quiere ser y marca su centro, la parte con más vida. El centro no se corta.
 2. **Una pregunta.** Te pregunta qué no puedes perder. Lo que digas queda intocable.
@@ -60,17 +64,19 @@ Al final puedes descargar una imagen para compartir (antes y después), un PDF c
 
 ## Hablar con Rick
 
-¿Atascado con algo que estás creando? Pregúntale:
+Con `/rick` y lo que te tiene trabado. Rick tiene en su cabeza un mapa de los 78 capítulos del libro: elige el que nombra lo que te pasa, lo lee y te responde en dos a cinco líneas, sobre tu caso. Al final te dice qué capítulo leyó. Sigue escribiéndole y la charla continúa.
+
+En la sala lo ves pasar: tu pregunta arriba, Rick como un aura alrededor del libro, el capítulo que está leyendo y después su respuesta.
+
+### Con tu copia del libro
+
+Rick responde mejor si lee el capítulo entero. El taller no trae el libro: si lo compraste y lo tienes en texto (`.md`, `.txt` o `.pdf`), cópialo a `libro/`:
 
 ```
-/taller pregunta Grabo un video, lo edito tres veces y nunca siento que está listo. ¿Cómo sé cuándo algo está terminado?
+node scripts/traer-libro.mjs <carpeta-con-tus-capitulos>
 ```
 
-Rick te responde sobre tu caso, te dice qué capítulo del libro leer y te deja una prueba para hoy. La charla se ve en la sala y puedes seguir preguntando.
-
-### Si tienes el libro
-
-Pon tu copia de *The Creative Act* (en `.md`, `.txt` o `.pdf`) en la carpeta `libro/`. Rick la usa para leer el capítulo antes de responderte, y te sigue respondiendo con sus palabras. Esa carpeta no se sube a ningún lado.
+Sin el libro, Rick lee las notas propias de `cerebro/`. La carpeta `libro/` no se sube a ningún lado.
 
 ## La regla: Rick solo quita y mueve
 
@@ -96,7 +102,8 @@ Modo rápido, sin pregunta ni última escucha:
 
 | Carpeta | Qué hay |
 |---|---|
-| `.claude/skills/taller/` | La skill `/taller`: el orden de la sesión |
+| `.claude/skills/rick/` | La skill `/rick`: cómo habla Rick y el mapa de los capítulos |
+| `.claude/skills/taller/` | La skill `/taller`: el orden de una poda |
 | `.claude/agents/rick-rubin.md` | Rick: cómo escucha, cómo poda y qué devuelve |
 | `cerebro/` | Notas propias, en español, de los capítulos del libro (no es el libro) |
 | `sesiones/` | Cada sesión en su carpeta. Las que vienen son de ejemplo |

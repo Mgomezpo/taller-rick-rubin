@@ -81,18 +81,27 @@
     </aside>
   </main>
 
-  <!-- La charla: preguntas a Rick sobre el proceso creativo -->
-  <main class="charla" id="charla" hidden aria-labelledby="charlaTit">
-    <div class="charla-cab">
-      <div class="rick-cara" aria-hidden="true"><span class="ondas"><i></i><i></i><i></i><i></i><i></i></span></div>
-      <div>
-        <h1 class="rick-nombre" id="charlaTit">Habla con Rick</h1>
-        <p class="rick-sub">Simulación basada en <em>The Creative Act</em></p>
-        <p class="rick-estado" id="charlaEstado" aria-live="polite"></p>
+  <!-- Rick: el libro al centro y Rick como un aura alrededor -->
+  <main class="aura-sala" id="charla" hidden aria-labelledby="charlaTit">
+    <h1 class="visualmente-oculto" id="charlaTit">Habla con Rick</h1>
+    <p class="aura-pregunta" id="auraPregunta"></p>
+    <div class="aura" id="aura" aria-hidden="true">
+      <span class="halo h1"></span><span class="halo h2"></span><span class="halo h3"></span>
+      <div class="libro" id="libro">
+        <div class="pagina izq"><span class="cap-num" id="capNum"></span></div>
+        <div class="pagina der"><span class="cap-tit" id="capTit"></span><i></i><i></i><i></i><i></i><i></i></div>
       </div>
     </div>
-    <ol class="turnos" id="turnos" aria-live="polite"></ol>
-    <p class="charla-pie mano">Sigue la charla en Claude Code: escribe otra pregunta y aparece aquí.</p>
+    <p class="aura-estado" id="charlaEstado" aria-live="polite"></p>
+    <div class="aura-respuesta" id="auraRespuesta" aria-live="polite"></div>
+    <p class="aura-cap" id="auraCap"></p>
+    <div class="aura-reposo" id="auraReposo">
+      <p>Escríbele en Claude Code, en esta carpeta:</p>
+      <code>/rick <span>lo que te tiene trabado</span></code>
+      <div class="ejemplos" id="ejemplos"></div>
+    </div>
+    <ol class="aura-historia" id="turnos" aria-label="La charla hasta ahora"></ol>
+    <p class="aura-aviso">Rick es una simulación basada en el libro <em>The Creative Act</em>, de Rick Rubin. No es él.</p>
   </main>
 
   <!-- Lo que queda -->
@@ -145,7 +154,9 @@
   </dialog>
 
   <dialog class="dialogo" id="comoDlg" aria-labelledby="comoTit">
-    <h2 id="comoTit">Cómo funciona el Taller</h2>
+    <h2 id="comoTit">Cómo funciona</h2>
+    <p><strong>Habla con Rick.</strong> En Claude Code escribe <code>/rick</code> y lo que te tiene trabado. Rick elige el capítulo del libro que toca, lo lee (aquí ves cuál) y te responde en pocas líneas. Sigue escribiéndole y la charla continúa.</p>
+    <p><strong>Poda un texto.</strong> Con <code>/taller</code> y tu pieza, Rick la trabaja en cinco pasos:</p>
     <ol class="como">
       <li><strong>Escuchar.</strong> Rick lee tu pieza entera y te dice qué quiere ser y dónde está su centro: la parte con más vida. El centro no se corta.</li>
       <li><strong>Una pregunta.</strong> Te pregunta qué no puedes perder. Lo que digas queda intocable.</li>
