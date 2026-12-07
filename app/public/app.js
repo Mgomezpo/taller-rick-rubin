@@ -345,17 +345,13 @@ function entrarAura({ reposo = false } = {}) {
   marcarPaso("");
   sala().hidden = false;
   sala().className = `aura-sala${reposo ? " reposo" : ""}`;
+  $("comoBtn").classList.toggle("destacado", reposo);
   $("auraPregunta").textContent = "";
   $("charlaEstado").textContent = "";
   limpiarRespuesta();
   $("turnos").innerHTML = "";
   limpiarLectura();
-  tapa(["Rick", "te", "escucha."]);
   actual = null;
-}
-// El título apilado de la tapa: una o dos palabras por línea, como en el libro.
-function tapa(lineas, ultimaSuave = false) {
-  $("tapaTitulo").innerHTML = lineas.filter(Boolean).map((l, i, a) => `<span${ultimaSuave && i === a.length - 1 ? ' class="es"' : ""}>${esc(l)}</span>`).join("");
 }
 const nombreCap = (c) => { const p = capitulo(c); return `Cap. ${p.n} · ${p.en}`; };
 function limpiarRespuesta() {
@@ -477,6 +473,7 @@ async function turnoTu(t, tk, esElUltimo) {
   guardarEnHistoria();
   actual = { q: t.texto || "", a: "", cita: "", caps: "" };
   sala().classList.remove("reposo", "respondio", "adentro");
+  $("comoBtn").classList.remove("destacado");
   limpiarLectura();
   limpiarRespuesta();
   $("auraPregunta").textContent = t.texto || "";
@@ -484,7 +481,6 @@ async function turnoTu(t, tk, esElUltimo) {
   sala().classList.add("pensando");
   pensandoDesde = Date.now();
   $("charlaEstado").textContent = "Rick busca en el libro";
-  tapa(["Busca", "en el", "libro."]);
   if (!INCRUSTADA) window.scrollTo({ top: 0, behavior: QUIETO ? "auto" : "smooth" });
   if (!esElUltimo) await pausa(300, tk);
 }
@@ -505,7 +501,6 @@ async function turnoRick(t, tk) {
   $("charlaEstado").textContent = "";
   const usados = t.capitulos?.length ? t.capitulos : (t.leidos || []).slice(0, 1);
   const p0 = capitulo(usados[0] || {});
-  if (p0.n) tapa([`Cap. ${p0.n}`, p0.en, p0.es], true);
   await pausa(1300, tk);
   // 4. La respuesta, en tinta, línea por línea.
   const lineas = sinFirma(t.respuesta).split(/\n\s*\n|\n/).map((x) => x.trim()).filter(Boolean);
@@ -513,7 +508,7 @@ async function turnoRick(t, tk) {
     const p = document.createElement("p");
     p.textContent = l;
     $("auraRespuesta").appendChild(p);
-    await pausa(Math.min(2200, 500 + l.length * 22), tk);
+    await pausa(Math.min(1500, 350 + l.length * 12), tk);
   }
   const cita = String(t.cita?.texto || "").trim();
   if (cita) {
@@ -751,8 +746,8 @@ function mostrarPortada() {
 async function abrirSesiones() {
   const lista = await listar();
   $("sesionesLista").innerHTML = lista.length
-    ? lista.map((s) => `<li><button type="button" data-id="${esc(s.id)}"><span class="t">${esc(s.titulo)}</span><span class="m">${esc([s.tipo, s.autor, s.fecha].filter(Boolean).join(" · "))}${s.modo === "charla" ? " · charla" : s.etapa !== "queda" ? " · en curso" : ""}</span><span class="p">${s.modo === "charla" ? `${Math.ceil(s.turnos / 2)} ${s.turnos > 2 ? "preguntas" : "pregunta"}` : s.stats ? `${s.stats.porcentaje} %` : "…"}</span></button></li>`).join("")
-    : `<li class="suave">Todavía no hay sesiones. Escribe /taller en Claude Code.</li>`;
+    ? lista.map((s) => `<li><button type="button" data-id="${esc(s.id)}"><span class="t">${esc(s.titulo)}</span><span class="m">${esc(s.modo === "charla" ? `Charla con Rick · ${Math.ceil(s.turnos / 2)} ${s.turnos > 2 ? "preguntas" : "pregunta"}` : `Poda de un texto${s.etapa !== "queda" ? " · sin terminar" : ""}`)} · ${esc(s.fecha)}</span></button></li>`).join("")
+    : `<li class="suave">Todavía no hay sesiones. Escribe /rick en Claude Code.</li>`;
   $("sesionesDlg").showModal();
 }
 $("sesionesLista").addEventListener("click", (e) => { const b = e.target.closest("button[data-id]"); if (b) { $("sesionesDlg").close(); reproducir(b.dataset.id); } });
@@ -787,10 +782,10 @@ $("copiarCmd").addEventListener("click", () => copiar("/rick "));
 $("ejemplos").addEventListener("click", (e) => {
   const b = e.target.closest("button");
   if (!b) return;
-  if (b.dataset.id) return reproducir(b.dataset.id);
+  if (b.dataset.id) { $("comoDlg").close(); return reproducir(b.dataset.id); }
   copiar(`/rick ${b.dataset.texto}`);
 });
-$("verGrabada").addEventListener("click", () => { if ($("verGrabada").dataset.id) reproducir($("verGrabada").dataset.id); });
+$("verGrabada").addEventListener("click", () => { if ($("verGrabada").dataset.id) { $("comoDlg").close(); reproducir($("verGrabada").dataset.id); } });
 function conexion(viva) {
   const el = $("conexion");
   el.hidden = false;

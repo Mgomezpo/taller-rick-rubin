@@ -84,7 +84,6 @@
   <!-- Rick: la tapa del libro hecha sala. El punto es Rick; el anillo, su atención; lo negro, el libro por dentro. -->
   <main class="aura-sala" id="charla" hidden aria-labelledby="charlaTit">
     <section class="escena" id="aura">
-      <p class="tapa-titulo" id="tapaTitulo" aria-hidden="true"></p>
       <svg class="anillo" viewBox="0 0 200 200" aria-hidden="true">
         <g transform="rotate(-90 100 100)">
           <circle class="anillo-guia" cx="100" cy="100" r="76" />
@@ -98,26 +97,13 @@
         <figure class="cita" id="auraCita" hidden></figure>
         <p class="aura-cap" id="auraCap"></p>
       </div>
-      <p class="tapa-firma" aria-hidden="true"><b>Rick</b> simulado</p>
+      <p class="escena-aviso">Una simulación hecha con el libro <em>The Creative Act</em>, de Rick Rubin.</p>
     </section>
 
     <aside class="charla-lado">
       <h1 class="visualmente-oculto" id="charlaTit">Habla con Rick</h1>
-      <div class="aura-reposo" id="auraReposo">
-        <h2>¿Qué te tiene trabado?</h2>
-        <p class="bajada">Cuéntaselo a Rick. Recorre el libro, lee los capítulos que tocan lo que te pasa y te responde en pocas líneas.</p>
-        <ol class="como-usar" id="comoUsar">
-          <li><b>Abre Claude Code</b> en la carpeta del taller.</li>
-          <li><b>Escribe</b> <button class="comando" type="button" id="copiarCmd" title="Copiar">/rick <span>lo que te tiene trabado</span><i>Copiar</i></button></li>
-          <li><b>Mira esta pantalla.</b> Ves qué capítulos lee y después su respuesta.</li>
-        </ol>
-        <p class="rotulo" id="ejemplosRotulo">¿No sabes por dónde empezar? Copia uno:</p>
-        <div class="ejemplos" id="ejemplos"></div>
-        <p class="conexion" id="conexion" hidden></p>
-        <button class="enlace" type="button" id="verGrabada" hidden>Ver una charla grabada</button>
-      </div>
       <div class="charla-viva">
-        <p class="rotulo">Le preguntaste</p>
+        <p class="rotulo">Tu pregunta</p>
         <p class="aura-pregunta" id="auraPregunta"></p>
         <p class="aura-estado" id="charlaEstado" aria-live="polite"></p>
         <p class="rotulo antes">Antes</p>
@@ -187,16 +173,18 @@
 
   <dialog class="dialogo" id="comoDlg" aria-labelledby="comoTit">
     <h2 id="comoTit">Cómo funciona</h2>
-    <p><strong>Habla con Rick.</strong> En Claude Code escribe <code>/rick</code> y lo que te tiene trabado. Rick recorre el libro, lee los capítulos que tocan lo que te pasa (aquí ves cuáles) y te responde en pocas líneas, a veces con una cita corta del libro si tienes tu copia. Sigue escribiéndole y la charla continúa.</p>
-    <p><strong>Poda un texto.</strong> Con <code>/taller</code> y tu pieza, Rick la trabaja en cinco pasos:</p>
-    <ol class="como">
-      <li><strong>Escuchar.</strong> Rick lee tu pieza entera y te dice qué quiere ser y dónde está su centro: la parte con más vida. El centro no se corta.</li>
-      <li><strong>Una pregunta.</strong> Te pregunta qué no puedes perder. Lo que digas queda intocable.</li>
-      <li><strong>Podar.</strong> Marca lo que sobra, lo que duda y lo que va en otro lugar. Cada corte dice por qué y de qué capítulo del libro sale el criterio.</li>
-      <li><strong>Última escucha.</strong> Lee lo que quedó como si fuera nuevo y te dice si ya está.</li>
-      <li><strong>Lo que queda.</strong> Tu pieza, solo con tus palabras. Un script comprueba que Rick no agregó ninguna. Puedes devolver cualquier corte con un clic.</li>
+    <p>Le cuentas a Rick qué te tiene trabado. Busca en el libro los capítulos que tocan tu caso, los lee y te responde. Esta pantalla te muestra qué está leyendo y después su respuesta. Sigue preguntándole y la charla continúa.</p>
+    <ol class="como-usar">
+      <li><b>Abre Claude Code</b> en la carpeta del taller.</li>
+      <li><b>Escribe</b> <button class="comando" type="button" id="copiarCmd" title="Copiar">/rick <span>lo que te tiene trabado</span><i>Copiar</i></button></li>
+      <li><b>Mira esta pantalla</b> mientras Rick lee y responde.</li>
     </ol>
-    <p class="suave">Rick es una simulación hecha con notas propias del libro <em>The Creative Act: A Way of Being</em>, de Rick Rubin. No es él, no habla por él y él no participa ni respalda este taller. Para las ideas completas, lee el libro.</p>
+    <p class="rotulo" id="ejemplosRotulo">¿No sabes por dónde empezar? Copia uno:</p>
+    <div class="ejemplos" id="ejemplos"></div>
+    <p class="conexion" id="conexion" hidden></p>
+    <button class="enlace" type="button" id="verGrabada" hidden>Ver una charla grabada</button>
+    <p class="como-poda"><strong>¿Tienes un texto para podar?</strong> Escribe <code>/taller</code> y pega tu pieza. Rick le quita lo que sobra sin poner una palabra suya.</p>
+    <p class="suave">Rick es una simulación hecha con el libro <em>The Creative Act: A Way of Being</em>, de Rick Rubin. No es él, no habla por él y él no participa ni respalda este taller. Para las ideas completas, lee el libro.</p>
     <form method="dialog"><button class="boton boton-suave">Cerrar</button></form>
   </dialog>
 
