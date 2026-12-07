@@ -92,7 +92,7 @@ function limpiarRespuesta() {
 // se quedan ahí, por dentro, sin pasar por debajo. Al terminar todo se escurre de vuelta al punto.
 const SVGNS = "http://www.w3.org/2000/svg";
 const C = 130, MARCAS = 78, ONDAS = 7;
-const T = { entra: 1600, gota: 1100, marcas: 1100, jala: 1000, sostiene: 2400, suelta: 1000, sale: 1800 };
+const T = { entra: 1600, gota: 1100, marcas: 1100, jala: 1000, sostiene: 2400, suelta: 1000, sale: 1800, cierra: 700 };
 const angCap = (n) => -Math.PI / 2 + ((Number(n) - 3) / MARCAS) * Math.PI * 2;
 const borde = (a) => 105 + Math.sin(a * 5 + 7) * 1.4 + Math.cos(a * 3 + 14) * 1.1;
 const acota = (x) => Math.max(0, Math.min(1, x));
@@ -159,8 +159,7 @@ function cuadroCampo() {
     esc = (k) => 1 - suave((dt - (ONDAS - 1 - k) * 70) / 500);
     marcas = 1 - acota(dt / 600);
     tinta = forma = 1 - suave((dt - 600) / (T.sale - 600));
-    if (dt >= T.sale) sala().classList.remove("saliendo");
-    if (dt >= T.sale + 400) { limpiarCampo(); return; }
+    if (dt >= T.sale + T.cierra) { limpiarCampo(); return; }
   }
   $("lectura").classList.toggle("lleno", campo.estado === "entra" && dt > T.entra);
   // Dónde está cada cosa en la ventana: el punto de Rick, el anillo de la sala y la rueda.
@@ -181,14 +180,19 @@ function cuadroCampo() {
     $("tintaMancha").setAttribute("d", `${d}Z`);
   } else $("tintaMancha").setAttribute("d", "");
   // El anillo de la sala se vuelve el borde de la rueda (y de vuelta).
-  const viaje = $("tintaAnillo");
+  // Al final, ese mismo anillo (el único que se ve) se comprime en el punto junto con Rick y desaparece.
+  const viaje = $("tintaAnillo"), cierre = campo.estado === "sale" ? suave((dt - T.sale) / T.cierra) : 0;
+  const puntoSala = $("tintaPunto");
+  puntoSala.setAttribute("cx", px);
+  puntoSala.setAttribute("cy", py);
+  puntoSala.setAttribute("r", campo.estado === "sale" && R <= pr.width ? (pr.width / 2) * (1 - cierre) : 0);
   if (forma < 1) {
     const ra = ar.width * 0.38, ca = { x: ar.left + ar.width / 2, y: ar.top + ar.height / 2 };
-    const r = lerp(ra, 105 * s, forma);
+    const r = lerp(ra, 105 * s, forma) * (1 - cierre);
     viaje.setAttribute("cx", lerp(ca.x, wx, forma));
     viaje.setAttribute("cy", lerp(ca.y, wy, forma));
     viaje.setAttribute("r", r);
-    viaje.setAttribute("stroke-width", lerp(ar.width * 0.045, 2.6 * s, forma));
+    viaje.setAttribute("stroke-width", lerp(ar.width * 0.045, 2.6 * s, forma) * (1 - cierre));
     viaje.setAttribute("stroke", R * 0.85 > r + 12 ? "var(--papel)" : "var(--tinta)");
     viaje.setAttribute("opacity", 1);
     el.orilla.setAttribute("opacity", 0);
@@ -234,8 +238,8 @@ function limpiarCampo() {
   campo.raf = 0;
   $("tintaMancha").setAttribute("d", "");
   $("tintaAnillo").setAttribute("opacity", 0);
+  $("tintaPunto").setAttribute("r", 0);
   $("lectura").classList.remove("lleno");
-  sala().classList.remove("saliendo");
   if (!campo.listo) return;
   campo.el.ondas.forEach((o) => o.setAttribute("opacity", 0));
   campo.el.marcas.forEach((m) => { m.setAttribute("opacity", 0); m.classList.remove("leida"); });
@@ -248,6 +252,8 @@ function limpiarLectura() {
   $("lecturaEn").textContent = "";
   $("lecturaEs").textContent = "";
   $("lecturaCap").classList.add("vacio");
+  // El anillo de la sala vuelve a verse solo cuando empieza otra pregunta.
+  sala().classList.remove("saliendo");
   limpiarCampo();
 }
 async function entrarAlLibro(tk) {
@@ -269,7 +275,7 @@ async function salirDelLibro(tk) {
   campo.estado = "sale";
   campo.desde = performance.now();
   moverCampo();
-  await pausa(T.sale, tk);
+  await pausa(T.sale + T.cierra, tk);
 }
 async function leerCapitulo(c, tk) {
   const p = capitulo(c);
@@ -359,7 +365,7 @@ async function turnoRick(t, tk) {
   $("charlaEstado").textContent = "";
   const usados = t.capitulos?.length ? t.capitulos : (t.leidos || []).slice(0, 1);
   const p0 = capitulo(usados[0] || {});
-  await pausa(1700, tk);
+  await pausa(500, tk);
   if (!INCRUSTADA) window.scrollTo({ top: 0, behavior: QUIETO ? "auto" : "smooth" });
   if ($("turnos").children.length) mostrar($("auraPregunta"), "start");
   // 4. La respuesta, en tinta, línea por línea.
