@@ -23,7 +23,7 @@ fs.writeFileSync(html, cambiado);
 
 const datos = path.join(DEST, "datos");
 fs.mkdirSync(datos, { recursive: true });
-const lista = listarSesiones().filter((s) => s.ejemplo && s.etapa === "queda");
+const lista = listarSesiones().filter((s) => s.ejemplo && (s.etapa === "queda" || s.etapa === "charla"));
 if (!lista.length) { console.error("No hay sesiones de ejemplo terminadas para exportar."); process.exit(1); }
 for (const s of lista) {
   const completa = leerSesion(s.id);
