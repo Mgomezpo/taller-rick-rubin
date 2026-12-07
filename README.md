@@ -42,8 +42,8 @@ La primera vez, Rick te saluda y abre la sala en el navegador de la app de Claud
 ## Qué ves en la sala
 
 1. Tu pregunta aparece arriba y el anillo empieza a correr: Rick está buscando en el libro.
-2. La pantalla se pone negra y ves el libro como una red: se enciende cada capítulo que Rick lee.
-3. Lo negro vuelve al punto, el anillo se encoge y desaparece.
+2. La tinta se derrama desde el punto y el anillo se vuelve una rueda con los 78 capítulos. Cada capítulo que Rick lee jala las ondas hacia su marca, y al lado ves su número y su nombre.
+3. Todo se escurre de vuelta al punto, el anillo se encoge y desaparece.
 4. La respuesta aparece en tinta, línea por línea. A veces trae una cita corta del libro, escrita a mano, y al final los capítulos que usó.
 
 Arriba tienes **Cómo funciona** (los pasos y ejemplos para empezar) y **Sesiones** (tus charlas anteriores, para volver a verlas). Tus charlas se guardan en `sesiones/` y no salen de tu computador.

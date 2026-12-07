@@ -86,29 +86,160 @@ function limpiarRespuesta() {
   $("auraCap").textContent = "";
 }
 
-// El libro como red: los 78 capítulos en un anillo, unidos por lo que comparten.
-const CAPS = Array.from({ length: 78 }, (_, i) => i + 3);
-const posCap = (n, r = 410) => { const a = -Math.PI / 2 + ((n - 3) / 78) * Math.PI * 2; return [500 + r * Math.cos(a), 500 + r * Math.sin(a)]; };
-let grafoListo = false;
-function dibujarGrafo() {
-  if (grafoListo) return;
-  grafoListo = true;
-  const f = (x) => x.toFixed(1);
-  let aristas = "", nodos = "";
-  const hechas = new Set();
-  for (const n of CAPS) {
-    for (const v of PRINCIPIOS[n]?.vecinos || []) {
-      const k = `${Math.min(n, v)}-${Math.max(n, v)}`;
-      if (hechas.has(k)) continue;
-      hechas.add(k);
-      const [x1, y1] = posCap(n), [x2, y2] = posCap(v);
-      const cx = 500 + ((x1 + x2) / 2 - 500) * 0.35, cy = 500 + ((y1 + y2) / 2 - 500) * 0.35;
-      aristas += `<path class="arista" data-a="${n}" data-b="${v}" d="M${f(x1)} ${f(y1)} Q${f(cx)} ${f(cy)} ${f(x2)} ${f(y2)}"/>`;
+// ---------- El campo: Rick entra al libro ----------
+// La tinta se derrama desde el punto, el anillo de la sala se vuelve el borde de la rueda y las ondas caen como una gota.
+// Cada capítulo que Rick lee imanta el campo hacia su marca, como un líquido magnético; las ondas que llegan al borde
+// se quedan ahí, por dentro, sin pasar por debajo. Al terminar todo se escurre de vuelta al punto.
+const SVGNS = "http://www.w3.org/2000/svg";
+const C = 130, MARCAS = 78, ONDAS = 7;
+const T = { entra: 1600, gota: 1100, marcas: 1100, jala: 1000, sostiene: 2400, suelta: 1000, sale: 1800 };
+const angCap = (n) => -Math.PI / 2 + ((Number(n) - 3) / MARCAS) * Math.PI * 2;
+const borde = (a) => 105 + Math.sin(a * 5 + 7) * 1.4 + Math.cos(a * 3 + 14) * 1.1;
+const acota = (x) => Math.max(0, Math.min(1, x));
+const suave = (x) => { x = acota(x); return x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; };
+const rebote = (u) => { u = acota(u); return 1 - Math.exp(-5 * u) * Math.cos(9 * u); };
+const lerp = (a, b, u) => a + (b - a) * u;
+// Como un líquido: al acercarse al borde la onda se frena suave y queda por dentro; las que llegan se apilan pegaditas.
+function liquido(dist, lim, k) {
+  const m = lim - 2.6 - (ONDAS - 1 - k) * 1.7, s = 12, rodilla = m - s;
+  return dist <= rodilla ? dist : rodilla + s * (1 - Math.exp(-(dist - rodilla) / s));
+}
+const campo = { listo: false, estado: "fuera", desde: 0, cap: null, capDesde: 0, vistos: new Set(), raf: 0, el: {} };
+function armarCampo() {
+  if (campo.listo) return;
+  campo.listo = true;
+  const svg = $("campo");
+  const crea = (tag, at) => { const e = document.createElementNS(SVGNS, tag); for (const k in at) e.setAttribute(k, at[k]); svg.appendChild(e); return e; };
+  campo.el.marcas = Array.from({ length: MARCAS }, (_, i) => {
+    const a = angCap(i + 3);
+    return crea("line", { class: "marca", x1: C + 108 * Math.cos(a), y1: C + 108 * Math.sin(a), x2: C + 114 * Math.cos(a), y2: C + 114 * Math.sin(a) });
+  });
+  campo.el.ondas = Array.from({ length: ONDAS }, () => crea("path", { class: "onda" }));
+  let d = "";
+  for (let j = 0; j <= 90; j++) { const b = (j / 90) * Math.PI * 2, w = borde(b); d += `${j ? "L" : "M"}${(C + w * Math.cos(b)).toFixed(1)} ${(C + w * Math.sin(b)).toFixed(1)}`; }
+  campo.el.orilla = crea("path", { class: "orilla", d: `${d}Z` });
+  campo.el.jalon = crea("path", { class: "jalon" });
+  campo.el.cifra = crea("text", { class: "cifra" });
+  campo.el.punto = crea("circle", { class: "punto", r: 6 });
+}
+function dibujarOndas(t, f, a0, esc) {
+  for (let k = 0; k < ONDAS; k++) {
+    const onda = campo.el.ondas[k], sc = esc(k);
+    if (sc < 0.02) { onda.setAttribute("opacity", 0); continue; }
+    onda.setAttribute("opacity", ((0.4 + k * 0.07) * Math.min(1, sc * 1.5)).toFixed(3));
+    const r0 = (14 + k * 13) * sc, viaje = f * Math.max(8, 50 - k * 6), punta = f * (9 + k * 2.6);
+    const cx = C + Math.cos(a0) * viaje, cy = C + Math.sin(a0) * viaje;
+    let d = "";
+    for (let j = 0; j <= 120; j++) {
+      const a = (j / 120) * Math.PI * 2, da = Math.abs(Math.atan2(Math.sin(a - a0), Math.cos(a - a0)));
+      let w = r0 + (Math.sin(a * 5 + t * 1.6 + k) * 2.2 + Math.cos(a * 3 - t * 1.1 + k * 2) * 1.6) * sc;
+      w += punta * Math.exp(-Math.pow(da / 0.42, 2));
+      w -= f * 4 * Math.max(0, 1 - (Math.PI - da) / 1.2);
+      const x = cx + w * Math.cos(a) - C, y = cy + w * Math.sin(a) - C, th = Math.atan2(y, x);
+      const nd = liquido(Math.hypot(x, y), borde(th), k);
+      d += `${j ? "L" : "M"}${(C + Math.cos(th) * nd).toFixed(1)} ${(C + Math.sin(th) * nd).toFixed(1)}`;
     }
-    const [x, y] = posCap(n), [lx, ly] = posCap(n, 452);
-    nodos += `<g class="nodo" data-n="${n}"><circle cx="${f(x)}" cy="${f(y)}"/><text x="${f(lx)}" y="${f(ly)}">${n}</text></g>`;
+    onda.setAttribute("d", `${d}Z`);
   }
-  $("grafo").innerHTML = `<g>${aristas}</g><path class="camino" id="camino" d=""/><g>${nodos}</g>`;
+}
+function cuadroCampo() {
+  campo.raf = 0;
+  if (campo.estado === "fuera") return;
+  const ahora = performance.now(), t = ahora / 1000, el = campo.el;
+  const rapido = QUIETO || ver.saltar;
+  const dt = rapido ? 1e9 : ahora - campo.desde;
+  // tinta y forma van de 0 (la sala) a 1 (adentro del libro)
+  let tinta = 1, forma = 1, marcas = 1, esc = () => 1;
+  if (campo.estado === "entra") {
+    tinta = forma = suave(dt / T.entra);
+    const g = dt - T.entra * 0.85;
+    esc = (k) => rebote((g - k * 110) / T.gota);
+    marcas = acota((dt - T.entra) / T.marcas);
+  } else if (campo.estado === "sale") {
+    esc = (k) => 1 - suave((dt - (ONDAS - 1 - k) * 70) / 500);
+    marcas = 1 - acota(dt / 600);
+    tinta = forma = 1 - suave((dt - 600) / (T.sale - 600));
+    if (dt >= T.sale) sala().classList.remove("saliendo");
+    if (dt >= T.sale + 400) { limpiarCampo(); return; }
+  }
+  $("lectura").classList.toggle("lleno", campo.estado === "entra" && dt > T.entra);
+  // Dónde está cada cosa en la ventana: el punto de Rick, el anillo de la sala y la rueda.
+  const pr = document.querySelector("#aura .rick-punto").getBoundingClientRect();
+  const ar = document.querySelector("#aura .anillo").getBoundingClientRect();
+  const rr = $("campo").getBoundingClientRect();
+  const px = pr.left + pr.width / 2, py = pr.top + pr.height / 2;
+  const s = rr.width / 280, wx = rr.left + 140 * s, wy = rr.top + 140 * s;
+  // La tinta: una mancha que respira, nace del punto y cubre toda la ventana.
+  const lejos = Math.max(Math.hypot(px, py), Math.hypot(innerWidth - px, py), Math.hypot(px, innerHeight - py), Math.hypot(innerWidth - px, innerHeight - py)) * 1.2;
+  const R = tinta * lejos;
+  if (R > 0.5) {
+    let d = "";
+    for (let j = 0; j <= 72; j++) {
+      const a = (j / 72) * Math.PI * 2, w = R * (1 + 0.07 * Math.sin(a * 5 + t * 3.2) + 0.045 * Math.sin(a * 3 - t * 2.1) + 0.03 * Math.sin(a * 9 + t * 5));
+      d += `${j ? "L" : "M"}${(px + w * Math.cos(a)).toFixed(1)} ${(py + w * Math.sin(a)).toFixed(1)}`;
+    }
+    $("tintaMancha").setAttribute("d", `${d}Z`);
+  } else $("tintaMancha").setAttribute("d", "");
+  // El anillo de la sala se vuelve el borde de la rueda (y de vuelta).
+  const viaje = $("tintaAnillo");
+  if (forma < 1) {
+    const ra = ar.width * 0.38, ca = { x: ar.left + ar.width / 2, y: ar.top + ar.height / 2 };
+    const r = lerp(ra, 105 * s, forma);
+    viaje.setAttribute("cx", lerp(ca.x, wx, forma));
+    viaje.setAttribute("cy", lerp(ca.y, wy, forma));
+    viaje.setAttribute("r", r);
+    viaje.setAttribute("stroke-width", lerp(ar.width * 0.045, 2.6 * s, forma));
+    viaje.setAttribute("stroke", R * 0.85 > r + 12 ? "var(--papel)" : "var(--tinta)");
+    viaje.setAttribute("opacity", 1);
+    el.orilla.setAttribute("opacity", 0);
+  } else {
+    viaje.setAttribute("opacity", 0);
+    el.orilla.setAttribute("opacity", forma >= 1 ? 0.95 : 0);
+  }
+  // El capítulo que Rick lee jala el campo hacia su marca.
+  let f = 0, a0 = 0;
+  if (campo.cap) {
+    const d = rapido ? T.jala : ahora - campo.capDesde;
+    f = d < T.jala ? suave(d / T.jala) : d < T.sostiene ? 1 : 1 - suave((d - T.sostiene) / T.suelta);
+    if (campo.estado === "sale") f *= 1 - acota(dt / 500);
+    a0 = angCap(campo.cap);
+    if (d > T.jala * 1.3) campo.vistos.add(campo.cap);
+    const i = Number(campo.cap) - 3, a1 = angCap(i + 3 - 0.6), a2 = angCap(i + 3 + 0.6);
+    el.jalon.setAttribute("d", `M${C + 121 * Math.cos(a1)} ${C + 121 * Math.sin(a1)} A 121 121 0 0 1 ${C + 121 * Math.cos(a2)} ${C + 121 * Math.sin(a2)}`);
+    el.cifra.setAttribute("x", C + Math.cos(a0) * 133);
+    el.cifra.setAttribute("y", C + Math.sin(a0) * 133);
+    el.cifra.textContent = campo.cap;
+  }
+  el.jalon.setAttribute("opacity", f);
+  el.cifra.setAttribute("opacity", f);
+  el.marcas.forEach((m, i) => {
+    const leida = campo.vistos.has(String(i + 3));
+    m.classList.toggle("leida", leida);
+    m.setAttribute("opacity", ((leida ? 1 : 0.4) * acota((marcas * 1.1 - i / MARCAS) / 0.1)).toFixed(3));
+  });
+  // El punto de Rick viaja del punto de la sala al centro, y de ahí hacia cada capítulo.
+  const pxu = C + (px - wx) / s, pyu = C + (py - wy) / s;
+  el.punto.setAttribute("cx", lerp(pxu, C, forma) + Math.cos(a0) * f * 50);
+  el.punto.setAttribute("cy", lerp(pyu, C, forma) + Math.sin(a0) * f * 50);
+  el.punto.setAttribute("opacity", R > pr.width ? 1 : 0);
+  dibujarOndas(t, f, a0, esc);
+  campo.raf = requestAnimationFrame(cuadroCampo);
+}
+function moverCampo() { if (!campo.raf) campo.raf = requestAnimationFrame(cuadroCampo); }
+function limpiarCampo() {
+  campo.estado = "fuera";
+  campo.cap = null;
+  campo.vistos.clear();
+  if (campo.raf) cancelAnimationFrame(campo.raf);
+  campo.raf = 0;
+  $("tintaMancha").setAttribute("d", "");
+  $("tintaAnillo").setAttribute("opacity", 0);
+  $("lectura").classList.remove("lleno");
+  sala().classList.remove("saliendo");
+  if (!campo.listo) return;
+  campo.el.ondas.forEach((o) => o.setAttribute("opacity", 0));
+  campo.el.marcas.forEach((m) => { m.setAttribute("opacity", 0); m.classList.remove("leida"); });
+  for (const k of ["orilla", "jalon", "cifra", "punto"]) campo.el[k].setAttribute("opacity", 0);
 }
 function limpiarLectura() {
   leidosVistos = [];
@@ -116,47 +247,47 @@ function limpiarLectura() {
   $("lecturaNum").textContent = "";
   $("lecturaEn").textContent = "";
   $("lecturaEs").textContent = "";
-  if (!grafoListo) return;
-  $("grafo").querySelectorAll(".encendido, .visto").forEach((x) => x.classList.remove("encendido", "visto"));
-  $("camino").setAttribute("d", "");
-}
-// Lo negro nace del punto: se mide dónde está el punto dentro de la sala.
-function centroPunto() {
-  const r = document.querySelector("#aura .rick-punto").getBoundingClientRect();
-  if (!r.width) return;
-  // La pantalla negra cubre la ventana (fija): el círculo nace del punto, en coordenadas de la ventana.
-  sala().style.setProperty("--px", `${r.left + r.width / 2}px`);
-  sala().style.setProperty("--py", `${r.top + r.height / 2}px`);
+  $("lecturaCap").classList.add("vacio");
+  limpiarCampo();
 }
 async function entrarAlLibro(tk) {
   if (sala().classList.contains("adentro")) return;
   const falta = 3200 - (Date.now() - pensandoDesde); // que se le vea correr un rato
   if (falta > 0) await pausa(falta, tk);
-  dibujarGrafo();
-  centroPunto();
+  armarCampo();
+  limpiarCampo();
+  campo.estado = "entra";
+  campo.desde = performance.now();
   sala().classList.add("adentro");
-  await pausa(1500, tk);
+  moverCampo();
+  await pausa(T.entra + 900, tk);
+}
+async function salirDelLibro(tk) {
+  if (!sala().classList.contains("adentro")) return;
+  sala().classList.remove("adentro");
+  sala().classList.add("saliendo");
+  campo.estado = "sale";
+  campo.desde = performance.now();
+  moverCampo();
+  await pausa(T.sale, tk);
 }
 async function leerCapitulo(c, tk) {
   const p = capitulo(c);
   if (!p.n || leidosVistos.includes(p.n)) return;
   leidosVistos.push(p.n);
+  campo.cap = p.n;
+  campo.capDesde = performance.now();
+  moverCampo();
   $("lecturaNum").textContent = p.n;
   $("lecturaEn").textContent = p.en;
   $("lecturaEs").textContent = p.es;
   const cap = $("lecturaCap");
-  cap.classList.remove("nuevo"); void cap.offsetWidth; cap.classList.add("nuevo");
-  const g = $("grafo");
-  g.querySelectorAll(".nodo.encendido").forEach((x) => { x.classList.remove("encendido"); x.classList.add("visto"); });
-  g.querySelector(`.nodo[data-n="${p.n}"]`)?.classList.add("encendido");
-  g.querySelectorAll(".arista.encendido").forEach((x) => x.classList.remove("encendido"));
-  g.querySelectorAll(`.arista[data-a="${p.n}"], .arista[data-b="${p.n}"]`).forEach((x) => x.classList.add("encendido"));
-  $("camino").setAttribute("d", leidosVistos.map((n, i) => { const [x, y] = posCap(Number(n)); return `${i ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(1)}`; }).join(" "));
+  cap.classList.remove("vacio", "nuevo"); void cap.offsetWidth; cap.classList.add("nuevo");
   const li = document.createElement("li");
-  li.textContent = `${p.n} · ${p.en}`;
+  li.textContent = `${p.n} · ${p.es || p.en}`;
   $("leidosLista").appendChild(li);
   $("charlaEstado").textContent = `Leyendo · ${nombreCap(c)}`;
-  await pausa(2400, tk);
+  await pausa(T.sostiene + T.suelta, tk);
 }
 // ¿Hay algo del estado que todavía no se mostró?
 function pendiente(e) {
@@ -220,10 +351,8 @@ async function turnoRick(t, tk) {
   await entrarAlLibro(tk);
   for (const c of t.leidos?.length ? t.leidos : t.capitulos || []) await leerCapitulo(c, tk);
   await pausa(900, tk);
-  // 2. Lo negro vuelve al punto.
-  centroPunto();
-  sala().classList.remove("adentro");
-  await pausa(1500, tk);
+  // 2. Todo se escurre de vuelta al punto.
+  await salirDelLibro(tk);
   // 3. El anillo se comprime en el centro y desaparece.
   sala().classList.remove("pensando");
   sala().classList.add("respondio");

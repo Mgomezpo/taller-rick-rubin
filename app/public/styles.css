@@ -175,25 +175,41 @@ body.modo-charla #comoBtn.destacado { background: var(--amarillo); }
 .aura-historia .c { margin: .4rem 0 0; padding-left: .7rem; border-left: 2px solid var(--tinta); font: 400 .92rem/1.35 Georgia, serif; white-space: pre-line; }
 .aura-historia .k { margin: .35rem 0 0; font: 700 .68rem/1.3 var(--f-mono); }
 
-/* Lo negro: Rick entra al libro. Nace del punto y vuelve a él. */
-.lectura { position: fixed; inset: 0; z-index: 5; display: grid; grid-template-rows: 1fr auto; padding: calc(70px + 1rem) 2rem 1.4rem; background: var(--tinta); color: var(--papel); clip-path: circle(0 at var(--px, 40%) var(--py, 50%)); transition: clip-path 1.4s cubic-bezier(.7,0,.25,1); pointer-events: none; }
-.aura-sala.adentro .lectura { clip-path: circle(150% at var(--px, 40%) var(--py, 50%)); pointer-events: auto; }
-.lectura-mapa { position: relative; display: grid; place-items: center; min-height: 0; }
-.grafo { width: min(calc(100vh - 11rem), 86vw); height: auto; overflow: visible; }
-.grafo .arista { fill: none; stroke: rgba(246,239,221,.07); stroke-width: 1; transition: stroke .5s, stroke-width .5s; }
-.grafo .arista.encendido { stroke: rgba(239,154,194,.6); stroke-width: 2; }
-.grafo .camino { fill: none; stroke: var(--amarillo); stroke-width: 2.4; stroke-dasharray: 5 7; opacity: .8; }
-.grafo .nodo circle { fill: rgba(246,239,221,.22); r: 5; transition: fill .4s, r .4s; }
-.grafo .nodo text { fill: rgba(246,239,221,.4); font: 700 15px var(--f-mono); text-anchor: middle; dominant-baseline: central; transition: fill .4s, font-size .4s; }
-.grafo .nodo.visto circle { fill: var(--papel); r: 7; }
-.grafo .nodo.visto text { fill: rgba(246,239,221,.75); }
-.grafo .nodo.encendido circle { fill: var(--rosa); r: 13; }
-.grafo .nodo.encendido text { fill: var(--rosa); font-size: 24px; }
-.lectura-cap { position: absolute; display: grid; justify-items: center; gap: .3rem; max-width: min(46vh, 60vw); text-align: center; }
-.lectura-cap.nuevo { animation: aparece 1s ease both; }
-.lectura-cap b { font: 400 clamp(3rem, 2rem + 4vw, 5.5rem)/.95 var(--f-grita); color: var(--rosa); }
-.lectura-cap span { font: 800 clamp(1.05rem, .9rem + .7vw, 1.5rem)/1.15 var(--f-susurra); }
-.lectura-cap small { font: 500 .95rem/1.2 var(--f-susurra); opacity: .6; }
+/* Lo negro: Rick entra al libro. La tinta nace del punto, el anillo se vuelve la rueda y todo vuelve al punto (lo mueve app.js). */
+.lectura { position: fixed; inset: 0; z-index: 5; display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 1rem; padding: calc(70px + 1rem) clamp(1.2rem, 4vw, 3rem) 1.4rem; color: var(--papel); pointer-events: none; }
+.aura-sala.adentro .lectura { pointer-events: auto; }
+.aura-sala.adentro .anillo, .aura-sala.saliendo .anillo { opacity: 0; transition: none; }
+.tinta { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.tinta path { fill: var(--tinta); }
+.tinta circle { fill: none; }
+.lectura-mapa { position: relative; display: grid; grid-template-columns: auto minmax(0, 24rem); align-items: center; justify-content: center; gap: clamp(1.5rem, 5vw, 5rem); min-height: 0; }
+.campo { display: block; width: min(calc(100vh - 12rem), 54vw, 760px); height: auto; overflow: visible; }
+.campo .marca { stroke: var(--papel); stroke-width: .8; }
+.campo .marca.leida { stroke: var(--amarillo); stroke-width: 3.5; }
+.campo .onda { fill: none; stroke: var(--papel); stroke-width: 1.1; stroke-linejoin: round; }
+.campo .orilla { fill: none; stroke: var(--papel); stroke-width: 2.6; }
+.campo .jalon { fill: none; stroke: var(--rosa); stroke-width: 8; stroke-linecap: round; }
+.campo .cifra { fill: var(--rosa); font: 700 9px var(--f-mono); text-anchor: middle; dominant-baseline: central; }
+.campo .punto { fill: var(--papel); }
+.lectura-cap { display: grid; justify-items: start; gap: .25rem; min-width: 0; opacity: 0; transition: opacity .6s; }
+.lectura.lleno .lectura-cap:not(.vacio) { opacity: 1; }
+.lectura-cap.nuevo > * { animation: aparece .9s ease both; }
+.lectura-cap .rotulo { margin: 0; color: rgba(246,239,221,.55); }
+.lectura-cap b { font: 400 clamp(3.2rem, 2rem + 5vw, 6.5rem)/.9 var(--f-grita); color: var(--rosa); }
+.lectura-cap span { font: 800 clamp(1.3rem, 1rem + 1vw, 2rem)/1.1 var(--f-susurra); overflow-wrap: anywhere; }
+.lectura-cap i { font: 700 clamp(1.5rem, 1.1rem + 1.2vw, 2.3rem)/1.05 var(--f-mano); font-style: normal; opacity: .85; overflow-wrap: anywhere; }
+.lectura-pie { position: relative; opacity: 0; transition: opacity .6s; }
+.lectura.lleno .lectura-pie { opacity: 1; }
+/* Ventana angosta o alta (el navegador al lado del chat, el celular): la rueda arriba y el capítulo debajo. */
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+.lectura-mapa { grid-template-columns: minmax(0, 1fr); justify-items: center; align-content: center; gap: 1.2rem; }
+.campo { width: min(86vw, calc(100vh - 19rem), 560px); }
+.lectura-cap { grid-template-columns: auto minmax(0, auto); grid-template-areas: "n r" "n en" "n es"; column-gap: .9rem; row-gap: .1rem; align-items: center; justify-content: center; max-width: 100%; }
+.lectura-cap .rotulo { grid-area: r; }
+.lectura-cap b { grid-area: n; font-size: clamp(3rem, 2rem + 4vw, 4.5rem); }
+.lectura-cap span { grid-area: en; font-size: clamp(1.1rem, .95rem + .8vw, 1.5rem); }
+.lectura-cap i { grid-area: es; font-size: clamp(1.3rem, 1.05rem + 1vw, 1.8rem); }
+}
 .lectura-pie ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem .9rem; font: 700 .78rem/1.3 var(--f-mono); color: rgba(246,239,221,.75); }
 .lectura-pie li { animation: aparece .5s ease both; }
 .lectura-pie li:last-child { color: var(--rosa); }
