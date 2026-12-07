@@ -35,7 +35,7 @@ O abre Claude Code en cualquier carpeta y dile: «Clona github.com/Mgomezpo/tall
    /rick Grabo un video, lo edito tres veces y nunca siento que está listo.
    ```
 
-La primera vez, Rick abre la sala en tu navegador (http://localhost:4740). La misma respuesta te llega en el chat. Sigue escribiéndole y la charla continúa.
+La primera vez, Rick te saluda y abre la sala en el navegador de la app de Claude, al lado del chat (en la terminal, en tu navegador: http://localhost:4740). La misma respuesta te llega en el chat. Sigue escribiéndole y la charla continúa.
 
 ¿Quieres abrir la sala sin hablarle todavía? `npm run sala`.
 
