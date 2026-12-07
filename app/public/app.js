@@ -72,7 +72,6 @@ function entrarAura({ reposo = false } = {}) {
   sala().className = `aura-sala${reposo ? " reposo" : ""}`;
   $("comoBtn").classList.toggle("destacado", reposo);
   $("auraPregunta").textContent = "";
-  $("escenaPregunta").textContent = "";
   $("charlaEstado").textContent = "";
   limpiarRespuesta();
   $("turnos").innerHTML = "";
@@ -124,10 +123,10 @@ function limpiarLectura() {
 // Lo negro nace del punto: se mide dónde está el punto dentro de la sala.
 function centroPunto() {
   const r = document.querySelector("#aura .rick-punto").getBoundingClientRect();
-  const s = sala().getBoundingClientRect();
   if (!r.width) return;
-  sala().style.setProperty("--px", `${r.left + r.width / 2 - s.left}px`);
-  sala().style.setProperty("--py", `${r.top + r.height / 2 - s.top}px`);
+  // La pantalla negra cubre la ventana (fija): el círculo nace del punto, en coordenadas de la ventana.
+  sala().style.setProperty("--px", `${r.left + r.width / 2}px`);
+  sala().style.setProperty("--py", `${r.top + r.height / 2}px`);
 }
 async function entrarAlLibro(tk) {
   if (sala().classList.contains("adentro")) return;
@@ -171,7 +170,9 @@ async function mostrarEstado(e, tk) {
 function guardarEnHistoria() {
   if (!actual || !actual.a) return;
   const li = document.createElement("li");
-  li.innerHTML = `<p class="q">${esc(actual.q)}</p><p class="a">${esc(actual.a)}</p>${actual.cita ? `<p class="c">${esc(actual.cita)}</p>` : ""}${actual.caps ? `<p class="k">${esc(actual.caps)}</p>` : ""}`;
+  const lineas = actual.a.split("\n").map((l) => (actual.cita && esCita(l, actual.cita) ? `<p class="c">${esc(actual.cita)}</p>` : `<p class="a">${esc(l)}</p>`)).join("");
+  const citaAparte = actual.cita && !actual.citaEnTexto ? `<p class="c">${esc(actual.cita)}</p>` : "";
+  li.innerHTML = `<p class="q">${esc(actual.q)}</p>${lineas}${citaAparte}${actual.caps ? `<p class="k">${esc(actual.caps)}</p>` : ""}`;
   $("turnos").appendChild(li);
 }
 async function reproducirCharla(tk, vivo) {
@@ -203,14 +204,15 @@ async function turnoTu(t, tk, esElUltimo) {
   limpiarLectura();
   limpiarRespuesta();
   $("auraPregunta").textContent = t.texto || "";
-  $("escenaPregunta").textContent = t.texto || "";
-  $("lecturaPregunta").textContent = t.texto || "";
   sala().classList.add("pensando");
   pensandoDesde = Date.now();
   $("charlaEstado").textContent = "Rick busca en el libro";
   if (!INCRUSTADA) window.scrollTo({ top: 0, behavior: QUIETO ? "auto" : "smooth" });
   if (!esElUltimo) await pausa(300, tk);
 }
+// Una línea es la cita si dice lo mismo, con o sin comillas.
+const sinComillas = (s) => String(s || "").replace(/^[\s«"“”'‘’]+|[\s»"“”'‘’.]+$/g, "").replace(/\s+/g, " ").toLowerCase();
+const esCita = (linea, cita) => { const a = sinComillas(linea), b = sinComillas(cita); return !!b && (a === b || (a.includes(b) && a.length - b.length < 12)); };
 // Quita la línea final «Cap. 37 · Completion» si Rick la dejó dentro de la respuesta: la sala la pone aparte.
 const sinFirma = (txt) => String(txt || "").replace(/\n+\s*Cap\.\s*\d+[^\n]*\s*$/i, "").trim();
 async function turnoRick(t, tk) {
@@ -233,15 +235,25 @@ async function turnoRick(t, tk) {
   if ($("turnos").children.length) mostrar($("auraPregunta"), "start");
   // 4. La respuesta, en tinta, línea por línea.
   const lineas = sinFirma(t.respuesta).split(/\n\s*\n|\n/).map((x) => x.trim()).filter(Boolean);
+  // Si Rick cita dentro del texto, la cita se dibuja ahí mismo, a mano y con la barra.
+  const cita = String(t.cita?.texto || "").trim();
+  let citaEnTexto = false;
   for (const l of lineas) {
-    const p = document.createElement("p");
-    p.textContent = l;
-    $("auraRespuesta").appendChild(p);
-    mostrar(p, "nearest");
+    let el;
+    if (cita && esCita(l, cita)) {
+      el = document.createElement("figure");
+      el.className = "cita";
+      el.innerHTML = `<blockquote>${esc(cita)}</blockquote>`;
+      citaEnTexto = true;
+    } else {
+      el = document.createElement("p");
+      el.textContent = l;
+    }
+    $("auraRespuesta").appendChild(el);
+    mostrar(el, "nearest");
     await pausa(Math.min(2600, 800 + l.length * 18), tk);
   }
-  const cita = String(t.cita?.texto || "").trim();
-  if (cita) {
+  if (cita && !citaEnTexto) {
     $("auraCita").innerHTML = `<blockquote>${esc(cita)}</blockquote>`;
     $("auraCita").hidden = false;
     mostrar($("auraCita"), "nearest");
@@ -250,7 +262,7 @@ async function turnoRick(t, tk) {
   const caps = usados.map(nombreCap).join(" · ");
   $("auraCap").textContent = caps;
   mostrar($("auraCap"), "nearest");
-  if (actual) Object.assign(actual, { a: lineas.join("\n"), cita, caps });
+  if (actual) Object.assign(actual, { a: lineas.join("\n"), cita, citaEnTexto, caps });
 }
 
 // ---------- lo que queda ----------
