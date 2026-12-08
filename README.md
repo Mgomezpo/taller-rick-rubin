@@ -28,6 +28,13 @@ O abre Claude Code en cualquier carpeta y dile: «Clona github.com/Mgomezpo/tall
 
 `/rick` aparece cuando abres Claude Code dentro de la carpeta `taller-rick-rubin`.
 
+### Usar `/rick` en todas partes (skill global, en prueba)
+
+La carpeta [`skill-global/rick/`](skill-global/rick/) trae una versión de `/rick` que se instala una vez y sirve desde cualquier chat. Si encuentra la carpeta del taller en tu computador, usa el libro y la sala local. Si no, abre la sala como un artifact de claude.ai (cada persona tiene su propia copia) y Rick responde con las notas propias de cada capítulo, sin el libro.
+
+- **Claude Code, en cualquier carpeta:** copia `skill-global/rick/` a `~/.claude/skills/rick/`.
+- **Chat de claude.ai y Cowork:** sube [`skill-global/rick.zip`](skill-global/rick.zip) en Configuración › Capacidades › Skills.
+
 ## Empezar (2 pasos)
 
 1. Abre Claude Code en la carpeta del taller (en la app de escritorio, elige la carpeta; en una terminal, escribe `claude` dentro de ella).
