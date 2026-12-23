@@ -1,5 +1,7 @@
 # Dónde funciona el Taller de Rick
 
+> Esta página habla de la versión de carpeta. Para el chat de Claude y Cowork, instala el plugin: está en el [README](../README.md).
+
 **Corto:** funciona en Claude Code. En ningún otro lugar funciona completo.
 
 ## Por qué solo en Claude Code

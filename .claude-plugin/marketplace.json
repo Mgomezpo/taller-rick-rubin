@@ -1,0 +1,12 @@
+{
+  "name": "miguel-gomez-ai",
+  "description": "Plugins de Miguel Gómez para crear con Claude",
+  "owner": { "name": "Miguel Gómez" },
+  "plugins": [
+    {
+      "name": "taller-rick",
+      "source": "./plugins/taller-rick",
+      "description": "Taller con Rick: cuéntale qué te tiene trabado con algo que creas y te ayuda a seguir. Una simulación no oficial inspirada en The Creative Act."
+    }
+  ]
+}

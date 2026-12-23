@@ -6,9 +6,26 @@ Habla con Rick cuando estés trabado con algo que creas: no sabes cómo empezar,
 
 > Rick es una simulación hecha con el libro *The Creative Act: A Way of Being*, de Rick Rubin. No es él, no habla por él y él no participa ni respalda este taller. El taller no trae el texto del libro: para las ideas completas, cómpralo y léelo.
 
-## Dónde funciona
+## Instalarlo como plugin (lo más fácil)
 
-Solo en **Claude Code** (la pestaña Code de la app de escritorio de Claude, la terminal o tu editor). No funciona en el chat normal de Claude, en ChatGPT ni en otras apps. El detalle está en [docs/DONDE-FUNCIONA.md](docs/DONDE-FUNCIONA.md).
+Sirve en el chat de Claude, en Cowork y en Claude Code. No necesitas Node ni clonar nada.
+
+1. En Claude, abre **Plugins** (en algunas cuentas está dentro de **Customize**).
+2. Elige **Add > Add marketplace** y pega `https://github.com/Mgomezpo/taller-rick-rubin`.
+3. Instala **taller-rick**, abre un chat nuevo y escribe: «Rick, estoy trabado con un video que no termino».
+
+En Claude Code:
+
+```
+/plugin marketplace add Mgomezpo/taller-rick-rubin
+/plugin install taller-rick@miguel-gomez-ai
+```
+
+El plugin está en [`plugins/taller-rick/`](plugins/taller-rick/). Trae notas propias, no el libro.
+
+## La versión de carpeta, para Claude Code
+
+Lo que sigue es la versión completa que corre en tu computador, con la sala local y la opción de usar tu copia del libro. Solo funciona en **Claude Code**. El detalle está en [docs/DONDE-FUNCIONA.md](docs/DONDE-FUNCIONA.md).
 
 ## Lo que necesitas
 
@@ -27,13 +44,6 @@ cd taller-rick-rubin
 O abre Claude Code en cualquier carpeta y dile: «Clona github.com/Mgomezpo/taller-rick-rubin y arranca la sala del taller.»
 
 `/rick` aparece cuando abres Claude Code dentro de la carpeta `taller-rick-rubin`.
-
-### Usar `/rick` en todas partes (skill global, en prueba)
-
-La carpeta [`skill-global/rick/`](skill-global/rick/) trae una versión de `/rick` que se instala una vez y sirve desde cualquier chat. Si encuentra la carpeta del taller en tu computador, usa el libro y la sala local. Si no, abre la sala como un artifact de claude.ai (cada persona tiene su propia copia) y Rick responde con las notas propias de cada capítulo, sin el libro.
-
-- **Claude Code, en cualquier carpeta:** copia `skill-global/rick/` a `~/.claude/skills/rick/`.
-- **Chat de claude.ai y Cowork:** sube [`skill-global/rick.zip`](skill-global/rick.zip) en Configuración › Capacidades › Skills.
 
 ## Empezar (2 pasos)
 
@@ -72,6 +82,7 @@ Así Rick puede citar frases cortas, copiadas de tu copia. Sin el libro, lee las
 | Carpeta | Qué hay |
 |---|---|
 | `.claude/skills/rick/` | La skill `/rick`: cómo habla Rick y el mapa de los capítulos |
+| `plugins/taller-rick/` | El plugin para el chat, Cowork y Claude Code |
 | `cerebro/` | Notas propias, en español, de los capítulos del libro (no es el libro) y el mapa de cómo se tocan |
 | `sesiones/` | Cada charla en su carpeta. La que viene es de ejemplo |
 | `libro/` | Tu copia del libro, si la tienes (opcional, no se sube) |
