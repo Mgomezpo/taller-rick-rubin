@@ -1,4 +1,4 @@
-<img src=".claude-plugin/icon.png" width="120" alt="Logo del Taller con Rick">
+![Logo del Taller con Rick](.claude-plugin/icon.png)
 
 # Taller con Rick
 
@@ -21,7 +21,20 @@ En Claude Code:
 
 Abre un chat nuevo y escribe: «Rick, estoy trabado con un video que no termino». En Claude Code también sirve `/taller-rick:rick`. Para salir, escribe «sal del taller».
 
+Tres ejemplos para empezar:
+
+- «Rick, estoy trabado con un video que no termino.»
+- «Rick, tengo una idea y no sé si vale la pena.»
+- «Rick, me comparo con todo el mundo y no publico nada.»
+
 La primera vez, Claude crea tu propia sala como un artefacto privado en tu cuenta. Tus charlas se guardan ahí. Si no puede crearla, Rick te responde igual en el chat.
+
+## Tus datos
+
+- El plugin no tiene servidor y su autor no recibe nada de lo que escribes. Son instrucciones y una página.
+- Lo que le cuentas a Rick, sus respuestas y la fecha quedan en tu sala, un artefacto privado de tu cuenta de Claude. Ahí se quedan hasta que lo borres.
+- La sala carga sus letras desde Google Fonts, así que tu navegador le pide esos archivos a Google.
+- ¿Dudas o problemas? Escribe en [Issues](https://github.com/Mgomezpo/taller-rick-rubin/issues).
 
 ## Qué trae y qué no
 
